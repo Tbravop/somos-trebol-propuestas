@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Somos Trebol — Hero Partículas Morphing</title>
-  <meta name="description" content="Hero de motion design con miles de partículas luminosas que se transforman con fluidez entre trebol-it, trebol-gt y trebol-ai.">
-  <meta property="og:title" content="Somos Trebol: Hero Partículas Morphing">
-  <meta property="og:description" content="Transformación fluida de nivel motion design entre trebol-it, trebol-gt y trebol-ai.">
+  <title>Somos Trebol — Hero Partículas WebGL</title>
+  <meta name="description" content="Hero WebGL de motion design con miles de partículas fluidas que se transforman orgánicamente entre trebol-it, trebol-gt y trebol-ai.">
+  <meta property="og:title" content="Somos Trebol: Hero Partículas WebGL">
+  <meta property="og:description" content="Transformación fluida en WebGL entre trebol-it, trebol-gt y trebol-ai con física reactiva al cursor.">
   <link rel="icon" href="../assets/img/favicon-trebol.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,9 +15,10 @@
     :root {
       --bg: #040706;
       --ink: #F2F7F2;
-      --muted: #92A697;
+      --muted: #8FA394;
       --accent: #5FE06F;
       --line: rgba(242, 247, 242, 0.13);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -31,16 +32,15 @@
     #stage {
       position: fixed; inset: 0;
       width: 100vw; height: 100vh; display: block;
-      background:
-        radial-gradient(ellipse 68% 52% at 50% 42%, rgba(22, 36, 28, 0.72) 0%, rgba(5, 8, 7, 0.96) 62%, #020303 100%);
+      background: radial-gradient(ellipse 68% 55% at 50% 42%, #0D1812 0%, #050807 58%, #020303 100%);
+      touch-action: none;
     }
-
-    /* Subtle film vignette */
     .vignette {
       position: fixed; inset: 0; pointer-events: none; z-index: 2;
-      background: radial-gradient(ellipse at 50% 45%, transparent 48%, rgba(0, 0, 0, 0.58) 100%);
+      background: radial-gradient(ellipse at 50% 44%, transparent 50%, rgba(0, 0, 0, 0.62) 100%);
     }
 
+    /* Top navigation */
     .topbar {
       position: fixed; inset: 0 0 auto 0; z-index: 10;
       display: flex; justify-content: space-between; align-items: center;
@@ -48,85 +48,96 @@
       pointer-events: none;
     }
     .topbar > * { pointer-events: auto; }
-    .brand img { height: 28px; width: auto; filter: brightness(0) invert(1); display: block; opacity: 0.9; }
+    .brand img { height: 28px; width: auto; filter: brightness(0) invert(1); display: block; opacity: 0.92; }
     .top-actions { display: flex; align-items: center; gap: 0.75rem; }
     .pill-link {
       font-size: 0.8rem; font-weight: 700; color: var(--muted); text-decoration: none;
-      border: 1px solid var(--line); background: rgba(4, 7, 6, 0.55); backdrop-filter: blur(12px);
-      padding: 0.42rem 0.95rem; border-radius: 999px; transition: color 220ms ease, border-color 220ms ease;
+      border: 1px solid var(--line); background: rgba(4, 7, 6, 0.56); backdrop-filter: blur(12px);
+      padding: 0.42rem 0.95rem; border-radius: 999px;
+      transition: color 220ms var(--ease), border-color 220ms var(--ease);
     }
-    .pill-link:hover { color: #fff; border-color: var(--accent); }
+    .pill-link:hover, .pill-link:focus-visible { color: #fff; border-color: var(--accent); outline: none; }
     .lang {
       display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px;
-      background: rgba(4, 7, 6, 0.55); backdrop-filter: blur(12px);
+      background: rgba(4, 7, 6, 0.56); backdrop-filter: blur(12px);
     }
     .lang button {
       border: 0; background: transparent; color: var(--muted); border-radius: 999px;
       padding: 0.28rem 0.62rem; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+      transition: background 200ms var(--ease), color 200ms var(--ease);
     }
     .lang button.is-active { background: var(--accent); color: #051A0A; }
 
+    /* Bottom editorial HUD */
     .hud {
       position: fixed; inset: auto 0 0 0; z-index: 10;
-      padding: 1rem clamp(1.25rem, 4vw, 3rem) clamp(1.75rem, 4.5vh, 2.75rem);
-      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.15rem;
+      padding: 1rem clamp(1.25rem, 4vw, 3rem) clamp(1.6rem, 4vh, 2.5rem);
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.05rem;
       pointer-events: none;
     }
     .hud > * { pointer-events: auto; }
-    .copy { max-width: 680px; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
+    .copy { max-width: 660px; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
     .copy h1 {
-      font-size: clamp(1.45rem, 2.9vw, 2.25rem); font-weight: 700; letter-spacing: -0.02em; color: #fff;
-      text-shadow: 0 6px 32px rgba(0, 0, 0, 0.85);
-      transition: opacity 380ms ease;
+      font-size: clamp(1.45rem, 2.8vw, 2.2rem); font-weight: 700; letter-spacing: -0.02em; color: #fff;
+      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.85);
+      transition: opacity 320ms var(--ease), transform 380ms var(--ease);
     }
     .copy p {
-      font-size: clamp(0.9rem, 1.25vw, 1rem); color: var(--muted); max-width: 52ch;
-      transition: opacity 380ms ease;
+      font-size: clamp(0.88rem, 1.2vw, 0.98rem); color: var(--muted); max-width: 52ch;
+      transition: opacity 320ms var(--ease), transform 380ms var(--ease);
     }
+    .copy.is-swapping h1, .copy.is-swapping p { opacity: 0; transform: translateY(8px); }
 
     .controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.7rem; }
     .switcher {
       display: inline-flex; gap: 4px; padding: 4px;
-      background: rgba(11, 18, 14, 0.78); border: 1px solid var(--line);
+      background: rgba(10, 17, 13, 0.8); border: 1px solid var(--line);
       backdrop-filter: blur(16px); border-radius: 999px;
     }
     .switcher button {
-      position: relative; border: 0; background: transparent; color: var(--muted);
+      border: 0; background: transparent; color: var(--muted);
       font-weight: 700; font-size: 0.86rem; padding: 0.55rem 1.25rem; border-radius: 999px;
-      cursor: pointer; transition: background 280ms ease, color 280ms ease;
+      cursor: pointer; transition: background 260ms var(--ease), color 260ms var(--ease);
     }
+    .switcher button:hover { color: #fff; }
     .switcher button.is-active { background: var(--accent); color: #051A0A; }
 
+    /* Awwwards letter-roll CTA */
     .cta {
       display: inline-flex; align-items: center; gap: 0.45rem;
       text-decoration: none; font-weight: 700; font-size: 0.88rem;
       color: #fff; border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(14px);
       padding: 0.65rem 1.35rem; border-radius: 999px;
-      transition: background 220ms ease, border-color 220ms ease, transform 220ms ease;
+      transition: background 240ms var(--ease), border-color 240ms var(--ease), color 240ms var(--ease);
     }
-    .cta:hover { background: var(--accent); border-color: var(--accent); color: #051A0A; transform: translateY(-2px); }
+    .cta-roll { display: inline-grid; overflow: clip; line-height: 1.2; }
+    .cta-roll > span { grid-area: 1 / 1; transition: transform 420ms var(--ease); }
+    .cta-roll > span + span { transform: translateY(115%); }
+    @media (hover: hover) {
+      .cta:hover { background: var(--accent); border-color: var(--accent); color: #051A0A; }
+      .cta:hover .cta-roll > span:first-child { transform: translateY(-115%); }
+      .cta:hover .cta-roll > span + span { transform: translateY(0); }
+    }
+    .cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
     .auto-btn {
-      border: 1px solid var(--line); background: rgba(11, 18, 14, 0.78); color: var(--muted);
+      border: 1px solid var(--line); background: rgba(10, 17, 13, 0.8); color: var(--muted);
       padding: 0.62rem 1rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
       cursor: pointer; backdrop-filter: blur(14px);
+      transition: color 200ms ease, border-color 200ms ease;
     }
     .auto-btn.is-on { color: var(--accent); border-color: rgba(95, 224, 111, 0.42); }
 
-    /* Minimalist autoplay hairline progress */
     .progress-track {
-      width: min(300px, 68vw); height: 2px; border-radius: 99px;
-      background: rgba(255, 255, 255, 0.12); overflow: hidden;
+      width: min(280px, 64vw); height: 2px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.11); overflow: hidden;
     }
-    .progress-fill {
-      height: 100%; width: 0%; background: var(--accent);
-      border-radius: 99px;
-    }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 99px; }
   </style>
 </head>
 <body>
-  <canvas id="stage" aria-label="Transformación de partículas con estética de motion design entre trebol-it, trebol-gt y trebol-ai"></canvas>
+  <canvas id="stage" aria-label="Partículas interactivas en WebGL transformándose entre trebol-it, trebol-gt y trebol-ai"></canvas>
   <div class="vignette" aria-hidden="true"></div>
 
   <header class="topbar">
@@ -144,7 +155,7 @@
   </header>
 
   <main class="hud">
-    <div class="copy">
+    <div class="copy" id="copy-box">
       <h1 id="hero-title">Desarrollo de software a medida</h1>
       <p id="hero-sub">Tenemos una alta gama de tecnologías a disposición para adaptarnos a los objetivos de tu negocio.</p>
     </div>
@@ -155,7 +166,9 @@
         <button type="button" role="tab" aria-selected="false" data-logo="1">trebol-gt</button>
         <button type="button" role="tab" aria-selected="false" data-logo="2">trebol-ai</button>
       </div>
-      <a id="hero-cta" class="cta" href="https://trebol-it.com" target="_blank" rel="noopener noreferrer">Ir a trebol-it ↗</a>
+      <a id="hero-cta" class="cta" href="https://trebol-it.com" target="_blank" rel="noopener noreferrer">
+        <span class="cta-roll"><span id="cta-a">Ir a trebol-it ↗</span><span id="cta-b" aria-hidden="true">Ir a trebol-it ↗</span></span>
+      </a>
       <button type="button" id="auto-btn" class="auto-btn is-on" aria-pressed="true">Auto: ON</button>
     </div>
     <div class="progress-track" aria-hidden="true"><div id="progress-fill" class="progress-fill"></div></div>
@@ -173,19 +186,39 @@
       ];
 
       var canvas = document.getElementById('stage');
-      var ctx = canvas.getContext('2d', { alpha: true });
       var progressFill = document.getElementById('progress-fill');
-      var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var copyBox = document.getElementById('copy-box');
       var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var isMobile = window.innerWidth < 768;
 
-      var COUNT = 4200;
-      var MORPH_MS = 1650;
-      var HOLD_MS = 4600;
+      var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var LOGO_COUNT = isMobile ? 5500 : 11500;
+      var STAR_COUNT = isMobile ? 90 : 180;
+      var TOTAL = LOGO_COUNT + STAR_COUNT;
+      var MORPH_MS = 1750;
+      var HOLD_MS = 5200;
 
-      var particles = [];
-      var ambient = [];
+      // Initialize WebGL (GPU-accelerated gl.POINTS for silky 60/120fps, zero rayones, zero flat logo fallback!)
+      var gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: 'high-performance' });
+      var ctx2d = gl ? null : canvas.getContext('2d');
+
+      // Packed TypedArrays — zero garbage collection per frame!
+      var pos = new Float32Array(TOTAL * 3);     // x, y, z (depth/lift)
+      var vel = new Float32Array(TOTAL * 3);     // vx, vy, vz
+      var startPos = new Float32Array(TOTAL * 2);
+      var targetPos = new Float32Array(TOTAL * 2);
+      var ctrlPos = new Float32Array(TOTAL * 2); // smooth curved Bezier control point
+      var col = new Float32Array(TOTAL * 3);     // current r, g, b (0..1)
+      var startCol = new Float32Array(TOTAL * 3);
+      var targetCol = new Float32Array(TOTAL * 3);
+      var sizes = new Float32Array(TOTAL);       // base point size
+      var alphas = new Float32Array(TOTAL);      // per-particle alpha
+      var delays = new Float32Array(TOTAL);      // organic morph stagger
+      var phases = new Float32Array(TOTAL);      // idle breathing phase
+      var drawSize = new Float32Array(TOTAL);    // dynamic GPU size
+      var drawAlpha = new Float32Array(TOTAL);   // dynamic GPU alpha
+
       var targets = [[], [], []];
-      var crispLayers = [];
       var images = [];
       var currentIdx = 0;
       var currentLang = 'es';
@@ -193,130 +226,180 @@
       var morphStart = 0;
       var cycleStart = performance.now();
       var morphing = false;
-      var pointer = { x: -9999, y: -9999, active: false };
+      var paused = false;
 
-      // Fast pre-rendered soft glow sprite (zero shadowBlur overhead per frame!)
-      var glowCache = new Map();
-      function getGlow(r, g, b) {
-        var qr = (r >> 4) << 4, qg = (g >> 4) << 4, qb = (b >> 4) << 4;
-        var key = (qr << 16) | (qg << 8) | qb;
-        if (glowCache.has(key)) return glowCache.get(key);
-        var c = document.createElement('canvas');
-        c.width = 24; c.height = 24;
-        var gctx = c.getContext('2d');
-        var grad = gctx.createRadialGradient(12, 12, 0, 12, 12, 12);
-        grad.addColorStop(0.0, 'rgba(' + Math.min(255, qr + 45) + ',' + Math.min(255, qg + 45) + ',' + Math.min(255, qb + 45) + ',1)');
-        grad.addColorStop(0.28, 'rgba(' + qr + ',' + qg + ',' + qb + ',0.85)');
-        grad.addColorStop(0.6, 'rgba(' + qr + ',' + qg + ',' + qb + ',0.22)');
-        grad.addColorStop(1.0, 'rgba(' + qr + ',' + qg + ',' + qb + ',0)');
-        gctx.fillStyle = grad;
-        gctx.fillRect(0, 0, 24, 24);
-        glowCache.set(key, c);
-        return c;
+      // Smoothed fluid pointer state (position + velocity + click pulse)
+      var ptr = { x: -9999, y: -9999, sx: -9999, sy: -9999, vx: 0, vy: 0, active: false, down: false };
+      var pulse = { x: 0, y: 0, r: 0, strength: 0 };
+
+      // WebGL Shaders
+      var prog, posBuf, colBuf, sizeBuf, alphaBuf, uRes, uDpr;
+      function initGL() {
+        if (!gl) return;
+        var vsSrc = [
+          'attribute vec3 aPos;',
+          'attribute vec3 aCol;',
+          'attribute float aSize;',
+          'attribute float aAlpha;',
+          'uniform vec2 uRes;',
+          'uniform float uDpr;',
+          'varying vec3 vCol;',
+          'varying float vAlpha;',
+          'varying float vLift;',
+          'void main() {',
+          '  vec2 clip = (aPos.xy / uRes) * 2.0 - 1.0;',
+          '  clip.y = -clip.y;',
+          '  float lift = clamp(aPos.z, 0.0, 1.5);',
+          '  gl_Position = vec4(clip, 0.0, 1.0);',
+          '  gl_PointSize = aSize * uDpr * (1.0 + lift * 0.65);',
+          '  vCol = aCol;',
+          '  vAlpha = aAlpha;',
+          '  vLift = lift;',
+          '}'
+        ].join('\n');
+
+        var fsSrc = [
+          'precision mediump float;',
+          'varying vec3 vCol;',
+          'varying float vAlpha;',
+          'varying float vLift;',
+          'void main() {',
+          '  vec2 uv = gl_PointCoord - 0.5;',
+          '  float d = length(uv) * 2.0;',
+          '  if (d > 1.0) discard;',
+          '  // Cinema bokeh particle: bright crisp core + silky soft optical falloff',
+          '  float core = smoothstep(0.55, 0.0, d);',
+          '  float halo = pow(1.0 - d, 2.2) * 0.55;',
+          '  float intensity = core * 0.82 + halo;',
+          '  vec3 tint = mix(vCol, vec3(1.0), core * (0.28 + vLift * 0.35));',
+          '  float a = intensity * vAlpha;',
+          '  gl_FragColor = vec4(tint * a, a);',
+          '}'
+        ].join('\n');
+
+        function compile(type, src) {
+          var s = gl.createShader(type);
+          gl.shaderSource(s, src);
+          gl.compileShader(s);
+          return s;
+        }
+        prog = gl.createProgram();
+        gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+        gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+        gl.linkProgram(prog);
+        gl.useProgram(prog);
+
+        posBuf = gl.createBuffer();
+        colBuf = gl.createBuffer();
+        sizeBuf = gl.createBuffer();
+        alphaBuf = gl.createBuffer();
+
+        uRes = gl.getUniformLocation(prog, 'uRes');
+        uDpr = gl.getUniformLocation(prog, 'uDpr');
+
+        gl.enable(gl.BLEND);
+        // Smooth optical blending without blowing out pure brand colors into flat white
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        gl.clearColor(0, 0, 0, 0);
       }
 
-      // Smooth quintic ease (silky cinema deceleration)
-      function easeOutQuint(t) { return 1 - Math.pow(1 - t, 5); }
-      function easeInOutQuart(t) { return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; }
-
+      // Isotropic stochastic sampling (ZERO stripes/rayones!)
+      // Preserves exact brand colors, flips neutral gray letters to crisp luminous white
       function sampleLogo(img) {
-        var maxW = Math.min(W * 0.78, 920);
-        var maxH = Math.min(H * 0.28, 210);
+        var maxW = Math.min(W * 0.78, 940);
+        var maxH = Math.min(H * 0.28, 215);
         var ratio = Math.min(maxW / img.width, maxH / img.height);
-        var dw = Math.max(180, Math.round(img.width * ratio));
-        var dh = Math.max(40, Math.round(img.height * ratio));
-        var ox = Math.round((W - dw) / 2);
-        var oy = Math.round((H - dh) / 2 - H * 0.065);
+        var dw = Math.max(200, Math.round(img.width * ratio));
+        var dh = Math.max(44, Math.round(img.height * ratio));
+        var ox = (W - dw) * 0.5;
+        var oy = (H - dh) * 0.5 - H * 0.06;
 
         var off = document.createElement('canvas');
         off.width = dw; off.height = dh;
         var octx = off.getContext('2d', { willReadFrequently: true });
         octx.drawImage(img, 0, 0, dw, dh);
 
-        var imgData = octx.getImageData(0, 0, dw, dh);
-        var data = imgData.data;
-        var pts = [];
+        var data = octx.getImageData(0, 0, dw, dh).data;
+        var whitePts = [];
+        var colorPts = [];
 
-        // Build crisp processed logo layer (gray letters -> pure white, brand accents vivid)
         for (var y = 0; y < dh; y++) {
           for (var x = 0; x < dw; x++) {
             var idx = (y * dw + x) * 4;
             var r = data[idx], g = data[idx + 1], b = data[idx + 2], a = data[idx + 3];
-            if (a > 105 && (r + g + b) > 18) {
+            if (a > 100 && (r + g + b) > 16) {
               var maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
-              var nr = r, ng = g, nb = b;
-              if (maxC - minC < 38) {
-                nr = 248; ng = 252; nb = 248;
+              var sat = maxC - minC;
+              var px = ox + x + (Math.random() - 0.5) * 0.95;
+              var py = oy + y + (Math.random() - 0.5) * 0.95;
+              if (sat < 36) {
+                // Neutral/gray letters -> pure crisp bright white
+                whitePts.push({ x: px, y: py, r: 0.96, g: 0.99, b: 0.97, nx: x / dw });
               } else {
-                var boost = maxC < 185 ? (208 / maxC) : 1.08;
-                nr = Math.min(255, Math.round(r * boost));
-                ng = Math.min(255, Math.round(g * boost));
-                nb = Math.min(255, Math.round(b * boost));
+                // Keep exact brand hue, gently lift dark tones so colors stay luminous on obsidian
+                var boost = maxC < 185 ? (212 / maxC) : 1.08;
+                colorPts.push({
+                  x: px, y: py,
+                  r: Math.min(1, (r * boost) / 255),
+                  g: Math.min(1, (g * boost) / 255),
+                  b: Math.min(1, (b * boost) / 255),
+                  nx: x / dw
+                });
               }
-              data[idx] = nr; data[idx + 1] = ng; data[idx + 2] = nb;
-              pts.push({ x: ox + x, y: oy + y, r: nr, g: ng, b: nb, nx: x / dw });
             }
           }
         }
-        octx.putImageData(imgData, 0, 0);
 
-        // Sort by normalized X so particle paths stay coherent & silky (no chaotic crossing)
-        pts.sort(function (a, b) {
-          return (Math.round(a.x / 6) - Math.round(b.x / 6)) || (a.y - b.y);
-        });
-
-        return { pts: pts, layer: off, ox: ox, oy: oy, dw: dw, dh: dh };
-      }
-
-      function buildAll() {
-        crispLayers = [];
-        for (var i = 0; i < UNITS.length; i++) {
-          var res = sampleLogo(images[i]);
-          targets[i] = res.pts;
-          crispLayers[i] = { canvas: res.layer, ox: res.ox, oy: res.oy, dw: res.dw, dh: res.dh };
+        // Fisher-Yates shuffle each pool independently -> 100% isotropic blue-noise feel (zero rayones!)
+        function shuffle(arr) {
+          for (var i = arr.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+          }
         }
-      }
+        shuffle(whitePts);
+        shuffle(colorPts);
 
-      function resize() {
-        W = window.innerWidth; H = window.innerHeight;
-        canvas.width = W * dpr; canvas.height = H * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        // Combine proportionally into exactly LOGO_COUNT particles
+        var totalPix = whitePts.length + colorPts.length;
+        if (!totalPix) return [];
+        var colorQuota = Math.round((colorPts.length / totalPix) * LOGO_COUNT);
+        var whiteQuota = LOGO_COUNT - colorQuota;
 
-        ambient = [];
-        for (var i = 0; i < 120; i++) {
-          ambient.push({
-            x: Math.random() * W, y: Math.random() * H,
-            r: 0.7 + Math.random() * 1.4,
-            a: 0.1 + Math.random() * 0.35,
-            vy: 0.05 + Math.random() * 0.12,
-            phase: Math.random() * Math.PI * 2
-          });
+        var out = new Array(LOGO_COUNT);
+        for (var i = 0; i < colorQuota; i++) {
+          var cp = colorPts[i % colorPts.length];
+          out[i] = { x: cp.x + (Math.random() - 0.5) * 0.7, y: cp.y + (Math.random() - 0.5) * 0.7, r: cp.r, g: cp.g, b: cp.b, nx: cp.nx };
         }
-
-        if (images.length === UNITS.length && images.every(Boolean)) {
-          buildAll();
-          assignTargets(currentIdx, true);
+        for (var j = 0; j < whiteQuota; j++) {
+          var wp = whitePts[j % whitePts.length];
+          out[colorQuota + j] = { x: wp.x + (Math.random() - 0.5) * 0.7, y: wp.y + (Math.random() - 0.5) * 0.7, r: wp.r, g: wp.g, b: wp.b, nx: wp.nx };
         }
+        return out;
       }
 
       function initParticles() {
-        particles = [];
-        for (var i = 0; i < COUNT; i++) {
-          var cx = W * 0.5 + (Math.random() - 0.5) * W * 0.5;
-          var cy = H * 0.44 + (Math.random() - 0.5) * H * 0.2;
-          particles.push({
-            x: cx, y: cy, sx: cx, sy: cy, tx: cx, ty: cy,
-            cpx: cx, cpy: cy, // smooth curved Bezier control point
-            r: 248, g: 252, b: 248,
-            sr: 248, sg: 252, sb: 248,
-            tr: 248, tg: 252, tb: 248,
-            delay: 0,
-            z: 0.65 + Math.random() * 0.55,
-            size: (i % 7 === 0) ? 7.2 : (3.8 + Math.random() * 2.2),
-            alpha: (i % 7 === 0) ? 0.94 : (0.68 + Math.random() * 0.25),
-            phase: Math.random() * Math.PI * 2,
-            spr: getGlow(248, 252, 248)
-          });
+        for (var i = 0; i < TOTAL; i++) {
+          phases[i] = Math.random() * Math.PI * 2;
+          if (i < LOGO_COUNT) {
+            var x = W * 0.5 + (Math.random() - 0.5) * W * 0.6;
+            var y = H * 0.44 + (Math.random() - 0.5) * H * 0.25;
+            pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = 0;
+            targetPos[i * 2] = x; targetPos[i * 2 + 1] = y;
+            col[i * 3] = 0.96; col[i * 3 + 1] = 0.99; col[i * 3 + 2] = 0.97;
+            // Subtle organic size variation (tiny crisp dust + occasional bright spark)
+            sizes[i] = (i % 13 === 0) ? (4.6 + Math.random() * 1.8) : (2.3 + Math.random() * 1.4);
+            alphas[i] = (i % 13 === 0) ? 0.95 : (0.72 + Math.random() * 0.24);
+          } else {
+            // Ambient deep-space floating star dust
+            var sx = Math.random() * W, sy = Math.random() * H;
+            pos[i * 3] = sx; pos[i * 3 + 1] = sy; pos[i * 3 + 2] = 0;
+            vel[i * 3] = (Math.random() - 0.5) * 0.14;
+            vel[i * 3 + 1] = -(0.06 + Math.random() * 0.18);
+            col[i * 3] = 0.88; col[i * 3 + 1] = 0.95; col[i * 3 + 2] = 0.90;
+            sizes[i] = 1.6 + Math.random() * 2.4;
+            alphas[i] = 0.14 + Math.random() * 0.36;
+          }
         }
       }
 
@@ -327,41 +410,58 @@
         cycleStart = morphStart;
         morphing = !instant;
 
-        for (var i = 0; i < particles.length; i++) {
-          var p = particles[i];
-          var ptIdx = Math.floor((i / particles.length) * pts.length);
-          var pt = pts[Math.min(ptIdx, pts.length - 1)];
+        for (var i = 0; i < LOGO_COUNT; i++) {
+          var pt = pts[i];
+          var sx = pos[i * 3], sy = pos[i * 3 + 1];
+          startPos[i * 2] = sx; startPos[i * 2 + 1] = sy;
+          targetPos[i * 2] = pt.x; targetPos[i * 2 + 1] = pt.y;
+          startCol[i * 3] = col[i * 3]; startCol[i * 3 + 1] = col[i * 3 + 1]; startCol[i * 3 + 2] = col[i * 3 + 2];
+          targetCol[i * 3] = pt.r; targetCol[i * 3 + 1] = pt.g; targetCol[i * 3 + 2] = pt.b;
 
-          p.sx = p.x; p.sy = p.y;
-          p.tx = pt.x; p.ty = pt.y;
-          p.sr = p.r; p.sg = p.g; p.sb = p.b;
-          p.tr = pt.r; p.tg = pt.g; p.tb = pt.b;
-          p.spr = getGlow(pt.r, pt.g, pt.b);
+          // Graceful 3D swirl Bezier control point perpendicular to path
+          var dx = pt.x - sx, dy = pt.y - sy;
+          var dist = Math.sqrt(dx * dx + dy * dy) + 1;
+          var perpX = -dy / dist, perpY = dx / dist;
+          var swirl = (Math.sin(phases[i] * 3.1) * 0.65 + (i % 2 === 0 ? 0.35 : -0.35)) * Math.min(115, 24 + dist * 0.22);
+          ctrlPos[i * 2] = (sx + pt.x) * 0.5 + perpX * swirl;
+          ctrlPos[i * 2 + 1] = (sy + pt.y) * 0.5 + perpY * swirl;
 
-          // Graceful curved Bezier ribbon path perpendicular to travel direction
-          var mx = (p.sx + p.tx) * 0.5;
-          var my = (p.sy + p.ty) * 0.5;
-          var curveAmp = ((i % 2 === 0) ? 1 : -1) * (18 + Math.random() * 34) * p.z;
-          p.cpx = mx + (Math.random() - 0.5) * 18;
-          p.cpy = my + curveAmp;
-          p.delay = pt.nx * 0.18 + Math.random() * 0.08;
+          // Smooth organic dissolve timing (zero vertical seam)
+          delays[i] = pt.nx * 0.14 + Math.random() * 0.16;
 
           if (instant) {
-            p.x = p.tx; p.y = p.ty;
-            p.r = p.tr; p.g = p.tg; p.b = p.tb;
+            pos[i * 3] = pt.x; pos[i * 3 + 1] = pt.y; pos[i * 3 + 2] = 0;
+            vel[i * 3] = 0; vel[i * 3 + 1] = 0; vel[i * 3 + 2] = 0;
+            col[i * 3] = pt.r; col[i * 3 + 1] = pt.g; col[i * 3 + 2] = pt.b;
           }
         }
       }
 
-      function updateHUD() {
+      function easeInOutQuint(t) {
+        return t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 * t + 2, 5) / 2;
+      }
+
+      function updateHUD(animate) {
         var u = UNITS[currentIdx];
         var dict = (window.TREBOL_DATA && window.TREBOL_DATA[currentLang]) || {};
         document.documentElement.style.setProperty('--accent', u.accent);
-        document.getElementById('hero-title').textContent = dict[u.titleKey] || '';
-        document.getElementById('hero-sub').textContent = dict[u.subKey] || '';
-        var cta = document.getElementById('hero-cta');
-        cta.href = u.url;
-        cta.textContent = (dict[u.ctaKey] || ('Ir a trebol-' + u.key)) + ' ↗';
+
+        function applyText() {
+          document.getElementById('hero-title').textContent = dict[u.titleKey] || '';
+          document.getElementById('hero-sub').textContent = dict[u.subKey] || '';
+          var cta = document.getElementById('hero-cta');
+          cta.href = u.url;
+          var txt = (dict[u.ctaKey] || ('Ir a trebol-' + u.key)) + ' ↗';
+          document.getElementById('cta-a').textContent = txt;
+          document.getElementById('cta-b').textContent = txt;
+        }
+
+        if (animate && !reduced) {
+          copyBox.classList.add('is-swapping');
+          setTimeout(function () { applyText(); copyBox.classList.remove('is-swapping'); }, 220);
+        } else {
+          applyText();
+        }
 
         document.querySelectorAll('[data-logo]').forEach(function (b, i) {
           var act = i === currentIdx;
@@ -373,15 +473,92 @@
       function setLogo(idx) {
         currentIdx = (idx + UNITS.length) % UNITS.length;
         assignTargets(currentIdx, reduced);
-        updateHUD();
+        updateHUD(true);
+      }
+
+      function resize() {
+        W = window.innerWidth; H = window.innerHeight;
+        canvas.width = W * dpr; canvas.height = H * dpr;
+        if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
+        else if (ctx2d) ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Respawn ambient stars across new viewport
+        for (var i = LOGO_COUNT; i < TOTAL; i++) {
+          pos[i * 3] = Math.random() * W;
+          pos[i * 3 + 1] = Math.random() * H;
+        }
+        if (images.length === UNITS.length && images.every(Boolean)) {
+          for (var u = 0; u < UNITS.length; u++) targets[u] = sampleLogo(images[u]);
+          assignTargets(currentIdx, true);
+        }
+      }
+
+      function renderGL() {
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(uRes, W, H);
+        gl.uniform1f(uDpr, dpr);
+
+        var aPos = gl.getAttribLocation(prog, 'aPos');
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, pos, gl.DYNAMIC_DRAW);
+        gl.enableVertexAttribArray(aPos);
+        gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+
+        var aCol = gl.getAttribLocation(prog, 'aCol');
+        gl.bindBuffer(gl.ARRAY_BUFFER, colBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, col, gl.DYNAMIC_DRAW);
+        gl.enableVertexAttribArray(aCol);
+        gl.vertexAttribPointer(aCol, 3, gl.FLOAT, false, 0, 0);
+
+        var aSize = gl.getAttribLocation(prog, 'aSize');
+        gl.bindBuffer(gl.ARRAY_BUFFER, sizeBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, drawSize, gl.DYNAMIC_DRAW);
+        gl.enableVertexAttribArray(aSize);
+        gl.vertexAttribPointer(aSize, 1, gl.FLOAT, false, 0, 0);
+
+        var aAlpha = gl.getAttribLocation(prog, 'aAlpha');
+        gl.bindBuffer(gl.ARRAY_BUFFER, alphaBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, drawAlpha, gl.DYNAMIC_DRAW);
+        gl.enableVertexAttribArray(aAlpha);
+        gl.vertexAttribPointer(aAlpha, 1, gl.FLOAT, false, 0, 0);
+
+        gl.drawArrays(gl.POINTS, 0, TOTAL);
+      }
+
+      function render2D() {
+        ctx2d.clearRect(0, 0, W, H);
+        for (var i = 0; i < TOTAL; i++) {
+          var r = Math.round(col[i * 3] * 255), g = Math.round(col[i * 3 + 1] * 255), b = Math.round(col[i * 3 + 2] * 255);
+          ctx2d.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + drawAlpha[i].toFixed(2) + ')';
+          ctx2d.beginPath();
+          ctx2d.arc(pos[i * 3], pos[i * 3 + 1], drawSize[i] * 0.45, 0, Math.PI * 2);
+          ctx2d.fill();
+        }
       }
 
       function tick(now) {
+        if (paused) { requestAnimationFrame(tick); return; }
         var t = now * 0.001;
-        ctx.globalCompositeOperation = 'source-over';
-        ctx.clearRect(0, 0, W, H);
 
-        // Autoplay progress bar
+        // Smooth pointer tracking + velocity calculation (fluid wake physics)
+        if (ptr.active) {
+          if (ptr.sx < -9000) { ptr.sx = ptr.x; ptr.sy = ptr.y; }
+          var nvx = ptr.x - ptr.sx, nvy = ptr.y - ptr.sy;
+          ptr.vx = ptr.vx * 0.72 + nvx * 0.28;
+          ptr.vy = ptr.vy * 0.72 + nvy * 0.28;
+          ptr.sx += nvx * 0.35;
+          ptr.sy += nvy * 0.35;
+        } else {
+          ptr.vx *= 0.85; ptr.vy *= 0.85;
+        }
+
+        // Expanding click shockwave pulse
+        if (pulse.strength > 0.01) {
+          pulse.r += 14;
+          pulse.strength *= 0.92;
+        }
+
+        // Autoplay progress hairline
         if (autoplay && !reduced) {
           var cp = Math.min(1, (now - cycleStart) / HOLD_MS);
           progressFill.style.width = (cp * 100).toFixed(1) + '%';
@@ -390,78 +567,110 @@
           progressFill.style.width = '0%';
         }
 
-        // Ambient drifting dust
-        for (var a = 0; a < ambient.length; a++) {
-          var st = ambient[a];
-          if (!reduced) {
-            st.y -= st.vy;
-            if (st.y < -4) { st.y = H + 4; st.x = Math.random() * W; }
-          }
-          var tw = 0.7 + 0.3 * Math.sin(t * 1.9 + st.phase);
-          ctx.fillStyle = 'rgba(235,245,238,' + (st.a * tw).toFixed(3) + ')';
-          ctx.beginPath();
-          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
         var elapsed = (now - morphStart) / MORPH_MS;
-        var settledFactor = morphing ? Math.max(0, Math.min(1, (elapsed - 0.58) / 0.42)) : 1;
+        var ptrSpeed = Math.min(28, Math.sqrt(ptr.vx * ptr.vx + ptr.vy * ptr.vy));
+        var radius = ptr.down ? 175 : (125 + ptrSpeed * 1.4);
+        var radiusSq = radius * radius;
 
-        // Subtle razor-sharp logo underlayer fades in once particles settle (eliminates all jagged gaps!)
-        var layer = crispLayers[currentIdx];
-        if (layer && settledFactor > 0.01) {
-          ctx.globalAlpha = easeOutQuint(settledFactor) * 0.28;
-          ctx.drawImage(layer.canvas, layer.ox, layer.oy, layer.dw, layer.dh);
-          ctx.globalAlpha = 1;
-        }
-
-        // Luminous additive particle pass (butter-smooth 60fps via cached sprites!)
-        ctx.globalCompositeOperation = 'lighter';
-        for (var i = 0; i < particles.length; i++) {
-          var p = particles[i];
-          var px, py;
+        // Update logo particles (pure particles, 100% fluid physics, zero flat ghost image!)
+        for (var i = 0; i < LOGO_COUNT; i++) {
+          var i2 = i * 2, i3 = i * 3;
+          var px = pos[i3], py = pos[i3 + 1], pz = pos[i3 + 2];
+          var vx = vel[i3], vy = vel[i3 + 1], vz = vel[i3 + 2];
+          var bx, by;
 
           if (morphing && !reduced) {
-            var lt = Math.max(0, Math.min(1, (elapsed - p.delay) / 0.74));
-            var k = easeInOutQuart(lt);
+            var lt = Math.max(0, Math.min(1, (elapsed - delays[i]) / 0.70));
+            var k = easeInOutQuint(lt);
             var inv = 1 - k;
-            // Quadratic Bezier curve for velvety ribbon flow
-            px = inv * inv * p.sx + 2 * inv * k * p.cpx + k * k * p.tx;
-            py = inv * inv * p.sy + 2 * inv * k * p.cpy + k * k * p.ty;
-            p.x = px; p.y = py;
-            p.r = p.sr + (p.tr - p.sr) * k;
-            p.g = p.sg + (p.tg - p.sg) * k;
-            p.b = p.sb + (p.tb - p.sb) * k;
+            bx = inv * inv * startPos[i2] + 2 * inv * k * ctrlPos[i2] + k * k * targetPos[i2];
+            by = inv * inv * startPos[i2 + 1] + 2 * inv * k * ctrlPos[i2 + 1] + k * k * targetPos[i2 + 1];
+            col[i3] = startCol[i3] + (targetCol[i3] - startCol[i3]) * k;
+            col[i3 + 1] = startCol[i3 + 1] + (targetCol[i3 + 1] - startCol[i3 + 1]) * k;
+            col[i3 + 2] = startCol[i3 + 2] + (targetCol[i3 + 2] - startCol[i3 + 2]) * k;
+            // Subtle depth swell mid-flight
+            pz += (Math.sin(lt * Math.PI) * 0.75 - pz) * 0.14;
+            px += (bx - px) * 0.24;
+            py += (by - py) * 0.24;
+            vx *= 0.82; vy *= 0.82;
           } else {
-            var bx = reduced ? 0 : Math.sin(t * 1.15 + p.phase) * 0.42;
-            var by = reduced ? 0 : Math.cos(t * 0.95 + p.phase) * 0.42;
-            p.x += (p.tx + bx - p.x) * 0.16;
-            p.y += (p.ty + by - p.y) * 0.16;
-            px = p.x; py = p.y;
+            // Calm microscopic breathing at rest
+            var ph = phases[i];
+            bx = targetPos[i2] + (reduced ? 0 : Math.sin(t * 1.05 + ph) * 0.35);
+            by = targetPos[i2 + 1] + (reduced ? 0 : Math.cos(t * 0.88 + ph) * 0.35);
+
+            // Critically damped spring back to logo anchor
+            vx += (bx - px) * 0.068;
+            vy += (by - py) * 0.068;
+            vz += (0 - pz) * 0.085;
           }
 
-          if (pointer.active && !reduced) {
-            var dx = px - pointer.x, dy = py - pointer.y;
-            var dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 90 && dist > 0.1) {
-              var force = (1 - dist / 90) * 16;
-              px += (dx / dist) * force;
-              py += (dy / dist) * force;
+          // Fluid pointer field: radial push + directional cursor wake + subtle curl swirl + Z lift!
+          if (ptr.active && !reduced) {
+            var dx = px - ptr.sx, dy = py - ptr.sy;
+            var dSq = dx * dx + dy * dy;
+            if (dSq < radiusSq && dSq > 0.01) {
+              var d = Math.sqrt(dSq);
+              var falloff = 1 - d / radius;
+              var f2 = falloff * falloff;
+              var nx = dx / d, ny = dy / d;
+              var repulse = (ptr.down ? 7.8 : 4.2) * f2;
+              // Swirl perpendicular + directional wake from cursor velocity
+              var curl = 1.6 * f2 * (0.4 + ptrSpeed * 0.06);
+              vx += nx * repulse - ny * curl + ptr.vx * f2 * 0.42;
+              vy += ny * repulse + nx * curl + ptr.vy * f2 * 0.42;
+              vz += f2 * 0.22;
             }
           }
 
-          var shimmer = 0.88 + 0.12 * Math.sin(t * 2.3 + p.phase);
-          var sz = p.size * p.z * (morphing ? 1.08 : 0.95);
-          ctx.globalAlpha = p.alpha * shimmer * 0.78;
-          ctx.drawImage(p.spr, px - sz * 0.5, py - sz * 0.5, sz, sz);
+          // Click shockwave ripple
+          if (pulse.strength > 0.02 && !reduced) {
+            var pdx = px - pulse.x, pdy = py - pulse.y;
+            var pd = Math.sqrt(pdx * pdx + pdy * pdy) + 0.1;
+            var ring = Math.abs(pd - pulse.r);
+            if (ring < 48) {
+              var wf = (1 - ring / 48) * pulse.strength * 5.2;
+              vx += (pdx / pd) * wf;
+              vy += (pdy / pd) * wf;
+              vz += wf * 0.05;
+            }
+          }
+
+          if (!morphing && !reduced) {
+            vx *= 0.84; vy *= 0.84; vz *= 0.82;
+            px += vx; py += vy; pz = Math.max(0, Math.min(1.5, pz + vz));
+          } else if (reduced) {
+            px = targetPos[i2]; py = targetPos[i2 + 1]; pz = 0;
+          }
+
+          pos[i3] = px; pos[i3 + 1] = py; pos[i3 + 2] = pz;
+          vel[i3] = vx; vel[i3 + 1] = vy; vel[i3 + 2] = vz;
+
+          var shimmer = 0.90 + 0.10 * Math.sin(t * 2.1 + phases[i]);
+          drawSize[i] = sizes[i];
+          drawAlpha[i] = Math.min(1, alphas[i] * shimmer + pz * 0.18);
         }
 
-        if (morphing && elapsed >= 1.05) morphing = false;
-        ctx.globalAlpha = 1;
-        ctx.globalCompositeOperation = 'source-over';
+        // Ambient stars
+        for (var s = LOGO_COUNT; s < TOTAL; s++) {
+          var s3 = s * 3;
+          if (!reduced) {
+            pos[s3] += vel[s3];
+            pos[s3 + 1] += vel[s3 + 1];
+            if (pos[s3 + 1] < -6) { pos[s3 + 1] = H + 6; pos[s3] = Math.random() * W; }
+            if (pos[s3] < -6) pos[s3] = W + 6;
+            if (pos[s3] > W + 6) pos[s3] = -6;
+          }
+          drawSize[s] = sizes[s];
+          drawAlpha[s] = alphas[s] * (0.72 + 0.28 * Math.sin(t * 1.8 + phases[s]));
+        }
+
+        if (morphing && elapsed >= 1.04) morphing = false;
+        if (gl) renderGL(); else if (ctx2d) render2D();
         requestAnimationFrame(tick);
       }
 
+      // Controls & pointer bindings
       document.querySelectorAll('[data-logo]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           setLogo(parseInt(btn.getAttribute('data-logo'), 10) || 0);
@@ -486,7 +695,7 @@
             b.classList.toggle('is-active', act);
             b.setAttribute('aria-pressed', String(act));
           });
-          updateHUD();
+          updateHUD(false);
         });
       });
 
@@ -494,14 +703,22 @@
         if (e.key === 'ArrowRight') setLogo(currentIdx + 1);
         if (e.key === 'ArrowLeft') setLogo(currentIdx - 1);
       });
-      window.addEventListener('pointermove', function (e) {
-        pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
+      canvas.addEventListener('pointermove', function (e) {
+        ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true;
       }, { passive: true });
-      window.addEventListener('pointerleave', function () { pointer.active = false; });
+      canvas.addEventListener('pointerdown', function (e) {
+        ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true; ptr.down = true;
+        pulse.x = e.clientX; pulse.y = e.clientY; pulse.r = 12; pulse.strength = 1;
+      });
+      window.addEventListener('pointerup', function () { ptr.down = false; });
+      window.addEventListener('pointerleave', function () { ptr.active = false; ptr.down = false; ptr.sx = -9999; });
+      document.addEventListener('visibilitychange', function () { paused = document.hidden; });
       window.addEventListener('resize', resize, { passive: true });
 
+      initGL();
       resize();
       initParticles();
+
       var loaded = 0;
       UNITS.forEach(function (u, i) {
         var img = new Image();
@@ -510,9 +727,9 @@
           images[i] = img;
           loaded++;
           if (loaded === UNITS.length) {
-            buildAll();
+            for (var k = 0; k < UNITS.length; k++) targets[k] = sampleLogo(images[k]);
             assignTargets(0, true);
-            updateHUD();
+            updateHUD(false);
           }
         };
         img.src = u.src;
