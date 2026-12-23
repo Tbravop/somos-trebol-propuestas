@@ -225,6 +225,7 @@
       var autoplay = !reduced;
       var morphStart = 0;
       var cycleStart = performance.now();
+      var lastInteract = -9999;
       var morphing = false;
       var paused = false;
 
@@ -382,9 +383,10 @@
         for (var i = 0; i < TOTAL; i++) {
           phases[i] = Math.random() * Math.PI * 2;
           if (i < LOGO_COUNT) {
-            var x = W * 0.5 + (Math.random() - 0.5) * W * 0.6;
-            var y = H * 0.44 + (Math.random() - 0.5) * H * 0.25;
-            pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = 0;
+            // Start completely scattered across the full viewport for the entrance morph
+            var x = Math.random() * W;
+            var y = Math.random() * H;
+            pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = 0.2 + Math.random() * 0.6;
             targetPos[i * 2] = x; targetPos[i * 2 + 1] = y;
             col[i * 3] = 0.96; col[i * 3 + 1] = 0.99; col[i * 3 + 2] = 0.97;
             // Subtle organic size variation (tiny crisp dust + occasional bright spark)
@@ -561,11 +563,16 @@
           pulse.strength *= 0.92;
         }
 
-        // Autoplay progress hairline
+        // Autoplay progress hairline (pauses while user is playing with the particles)
+        var userPlaying = ptr.active && (now - lastInteract < 2600);
         if (autoplay && !reduced) {
-          var cp = Math.min(1, (now - cycleStart) / HOLD_MS);
-          progressFill.style.width = (cp * 100).toFixed(1) + '%';
-          if (cp >= 1) setLogo(currentIdx + 1);
+          if (userPlaying || morphing) {
+            cycleStart = Math.max(cycleStart, now - (morphing ? 0 : Math.min(HOLD_MS - 400, now - cycleStart)));
+          } else {
+            var cp = Math.min(1, (now - cycleStart) / HOLD_MS);
+            progressFill.style.width = (cp * 100).toFixed(1) + '%';
+            if (cp >= 1) setLogo(currentIdx + 1);
+          }
         } else {
           progressFill.style.width = '0%';
         }
@@ -597,15 +604,15 @@
             py += (by - py) * 0.24;
             vx *= 0.82; vy *= 0.82;
           } else {
-            // Calm microscopic breathing at rest
+            // Calm slightly airier breathing at rest
             var ph = phases[i];
-            bx = targetPos[i2] + (reduced ? 0 : Math.sin(t * 1.05 + ph) * 0.35);
-            by = targetPos[i2 + 1] + (reduced ? 0 : Math.cos(t * 0.88 + ph) * 0.35);
+            bx = targetPos[i2] + (reduced ? 0 : Math.sin(t * 1.05 + ph) * 1.15);
+            by = targetPos[i2 + 1] + (reduced ? 0 : Math.cos(t * 0.88 + ph) * 1.15);
 
             // Soft velvet spring back to logo anchor
-            vx += (bx - px) * 0.042;
-            vy += (by - py) * 0.042;
-            vz += (0 - pz) * 0.062;
+            vx += (bx - px) * 0.038;
+            vy += (by - py) * 0.038;
+            vz += (0 - pz) * 0.058;
           }
 
           // Smooth wide fluid pointer field: gentle dispersion + silky wake + float lift
@@ -706,10 +713,10 @@
         if (e.key === 'ArrowLeft') setLogo(currentIdx - 1);
       });
       canvas.addEventListener('pointermove', function (e) {
-        ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true;
+        ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true; lastInteract = performance.now();
       }, { passive: true });
       canvas.addEventListener('pointerdown', function (e) {
-        ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true; ptr.down = true;
+        ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true; ptr.down = true; lastInteract = performance.now();
         pulse.x = e.clientX; pulse.y = e.clientY; pulse.r = 12; pulse.strength = 1;
       });
       window.addEventListener('pointerup', function () { ptr.down = false; });
@@ -730,7 +737,8 @@
           loaded++;
           if (loaded === UNITS.length) {
             for (var k = 0; k < UNITS.length; k++) targets[k] = sampleLogo(images[k]);
-            assignTargets(0, true);
+            // Animate from fully dispersed particles into trebol-it on first load
+            assignTargets(0, reduced);
             updateHUD(false);
           }
         };
