@@ -79,6 +79,13 @@
     .rank-link { color: #fff; font-family: 'Quicksand', sans-serif; font-weight: 700; text-decoration: none; font-size: 0.98rem; display: block; }
     .rank-link:hover { color: var(--green-bright); }
     .rank-slug { color: var(--muted); font-size: 0.76rem; display: block; }
+    .thumb { width: 128px; height: 72px; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid var(--line); display: block; background: #0E150E; flex-shrink: 0; }
+    .sec-item .thumb { width: 104px; height: 60px; }
+    .theme-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .theme-pill { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 0.88rem; padding: 0.45rem 1.05rem; border-radius: 999px; cursor: pointer; transition: all 180ms ease; }
+    .theme-pill:hover { color: #fff; border-color: rgba(95,224,111,.45); }
+    .theme-pill.is-active { background: var(--green); border-color: var(--green); color: #fff; }
+    .card.is-hidden { display: none; }
     .score { font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--green-bright); white-space: nowrap; }
     .tag { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 999px; white-space: nowrap; }
     .tag--good { background: var(--good-bg); color: var(--good-fg); }
@@ -121,6 +128,11 @@
 
       <!-- TAB 1: TODAS LAS PROPUESTAS -->
       <section id="view-todas" class="view-panel is-active" role="tabpanel">
+        <div class="theme-filters" role="group" aria-label="Filtrar por tema">
+          <button type="button" class="theme-pill is-active" data-theme-filter="all">Todas (30)</button>
+          <button type="button" class="theme-pill" data-theme-filter="dark">Oscura</button>
+          <button type="button" class="theme-pill" data-theme-filter="light">Clara</button>
+        </div>
         <h2 class="section-label">10 nuevas propuestas originales</h2>
         <div class="grid">
           <a class="card" href="propuesta-30-sintesis/index.html" style="--accent:#5FE06F"><div class="swatch sw-30 swatch--tag"><span class="pill pill--dark">Insignia</span><span class="swatch-title">Síntesis Trebol</span></div><div class="body"><h2>Síntesis Trebol</h2><p>Malla fluida luminosa combinada con mazo interactivo de tarjetas 3D.</p><span class="cta">Abrir propuesta →</span></div></a>
@@ -167,6 +179,7 @@
             <thead>
               <tr>
                 <th>#</th>
+                <th>Vista</th>
                 <th>Propuesta</th>
                 <th>Nota</th>
                 <th>Hero</th>
@@ -245,6 +258,7 @@
       tbody.innerHTML = RANKING.map((r, i) => `
         <tr>
           <td class="rank-num">${i + 1}</td>
+          <td><a href="${r.slug}/index.html"><img class="thumb" src="assets/shots/${r.slug}.png" alt="Vista previa ${r.name}" loading="lazy"></a></td>
           <td><a class="rank-link" href="${r.slug}/index.html">${r.name}</a><span class="rank-slug">${r.slug}</span></td>
           <td class="score">${r.score.toFixed(1)}</td>
           <td>${badge(r.hero)}</td>
@@ -270,7 +284,8 @@
           <div class="sum-chip"><strong>Malo:</strong> ${counts.Malo}</div>`;
         listEl.innerHTML = sorted.map((r, idx) => `
           <a class="sec-item" href="${r.slug}/index.html">
-            <div>
+            <img class="thumb" src="assets/shots/${r.slug}.png" alt="Vista previa ${r.name}" loading="lazy">
+            <div style="flex:1;min-width:0">
               <h3>#${idx + 1} · ${r.name}</h3>
               <p>${r.score.toFixed(1)}/10 · ${r.good}</p>
             </div>
@@ -284,6 +299,29 @@
           document.querySelectorAll('.sec-pill').forEach(b => b.classList.remove('is-active'));
           btn.classList.add('is-active');
           renderSection(btn.getAttribute('data-sec'));
+        });
+      });
+
+      // Dark / Light theme filter on "Todas"
+      const DARK_SLUGS = new Set([
+        'propuesta-1-precision','propuesta-4-aurora','propuesta-9-vortex','propuesta-11-cortina',
+        'propuesta-16-espectro','propuesta-19-trama','propuesta-20-cumbre','propuesta-21-constelacion',
+        'propuesta-25-persiana','propuesta-26-radar','propuesta-27-marea','propuesta-28-orbita-oscura'
+      ]);
+      document.querySelectorAll('#view-todas .card').forEach(card => {
+        const href = card.getAttribute('href') || '';
+        const slug = href.split('/')[0];
+        card.setAttribute('data-theme', DARK_SLUGS.has(slug) ? 'dark' : 'light');
+      });
+      document.querySelectorAll('.theme-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-theme-filter');
+          document.querySelectorAll('.theme-pill').forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          document.querySelectorAll('#view-todas .card').forEach(card => {
+            const match = mode === 'all' || card.getAttribute('data-theme') === mode;
+            card.classList.toggle('is-hidden', !match);
+          });
         });
       });
 
