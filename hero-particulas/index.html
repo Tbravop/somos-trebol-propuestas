@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Somos Trebol — Hero Partículas Morphing</title>
-  <meta name="description" content="Propuesta standalone de hero con partículas luminosas que se transforman entre los logos reales de trebol-it, trebol-gt y trebol-ai.">
+  <meta name="description" content="Hero con partículas luminosas de alta densidad que se transforman suavemente entre trebol-it, trebol-gt y trebol-ai.">
   <meta property="og:title" content="Somos Trebol: Hero Partículas Morphing">
-  <meta property="og:description" content="Transformación fluida de partículas entre trebol-it, trebol-gt y trebol-ai.">
+  <meta property="og:description" content="Transformación fluida y luminosa entre trebol-it, trebol-gt y trebol-ai.">
   <link rel="icon" href="../assets/img/favicon-trebol.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #050807;
+      --bg: #050706;
       --ink: #EEF4EE;
-      --muted: #9EB0A2;
+      --muted: #9BAEA0;
       --accent: #5FE06F;
       --line: rgba(238, 244, 238, 0.14);
     }
@@ -28,9 +28,8 @@
     h1, h2, button, a { font-family: 'Quicksand', system-ui, sans-serif; }
 
     #stage {
-      position: fixed; inset: 0;
-      width: 100vw; height: 100vh; display: block;
-      background: radial-gradient(circle at 50% 44%, #101A14 0%, #050807 62%, #020303 100%);
+      position: fixed; inset: 0; width: 100vw; height: 100vh; display: block;
+      background: radial-gradient(ellipse at 50% 44%, #131C16 0%, #070A08 55%, #030404 100%);
     }
 
     .topbar {
@@ -40,49 +39,49 @@
       pointer-events: none;
     }
     .topbar > * { pointer-events: auto; }
-    .brand img { height: 30px; width: auto; filter: brightness(0) invert(1); display: block; opacity: 0.92; }
+    .brand img { height: 28px; width: auto; filter: brightness(0) invert(1); display: block; opacity: 0.92; }
     .top-actions { display: flex; align-items: center; gap: 0.75rem; }
     .pill-link {
       font-size: 0.8rem; font-weight: 700; color: var(--muted); text-decoration: none;
-      border: 1px solid var(--line); background: rgba(5, 8, 7, 0.55); backdrop-filter: blur(10px);
-      padding: 0.4rem 0.9rem; border-radius: 999px; transition: color 200ms ease, border-color 200ms ease;
+      border: 1px solid var(--line); background: rgba(6, 9, 7, 0.55); backdrop-filter: blur(10px);
+      padding: 0.4rem 0.9rem; border-radius: 999px; transition: color 220ms ease, border-color 220ms ease;
     }
     .pill-link:hover { color: #fff; border-color: var(--accent); }
     .lang {
       display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px;
-      background: rgba(5, 8, 7, 0.55); backdrop-filter: blur(10px);
+      background: rgba(6, 9, 7, 0.55); backdrop-filter: blur(10px);
     }
     .lang button {
       border: 0; background: transparent; color: var(--muted); border-radius: 999px;
       padding: 0.28rem 0.62rem; font-size: 0.74rem; font-weight: 700; cursor: pointer;
     }
-    .lang button.is-active { background: var(--accent); color: #05200B; }
+    .lang button.is-active { background: var(--accent); color: #06180B; }
 
     .hud {
       position: fixed; inset: auto 0 0 0; z-index: 10;
-      padding: 1.5rem clamp(1.25rem, 4vw, 2.75rem) clamp(1.5rem, 4vh, 2.5rem);
-      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.15rem;
+      padding: 1.25rem clamp(1.25rem, 4vw, 2.75rem) clamp(1.6rem, 4vh, 2.6rem);
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.1rem;
       pointer-events: none;
     }
     .hud > * { pointer-events: auto; }
-    .copy { max-width: 680px; display: flex; flex-direction: column; align-items: center; gap: 0.45rem; }
+    .copy { max-width: 680px; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
     .copy h1 {
-      font-size: clamp(1.55rem, 3.2vw, 2.4rem); font-weight: 700; letter-spacing: -0.025em; color: #fff;
-      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.65);
-      transition: opacity 280ms ease;
+      font-size: clamp(1.5rem, 3vw, 2.3rem); font-weight: 700; letter-spacing: -0.025em; color: #fff;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.7);
+      transition: opacity 420ms ease;
     }
-    .copy p { font-size: clamp(0.92rem, 1.3vw, 1.04rem); color: var(--muted); max-width: 54ch; }
+    .copy p { font-size: clamp(0.9rem, 1.25vw, 1.02rem); color: var(--muted); max-width: 52ch; transition: opacity 420ms ease; }
 
     .controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.75rem; }
     .switcher {
       display: inline-flex; gap: 4px; padding: 4px;
-      background: rgba(14, 21, 16, 0.76); border: 1px solid var(--line);
+      background: rgba(14, 21, 16, 0.78); border: 1px solid var(--line);
       backdrop-filter: blur(14px); border-radius: 999px;
     }
     .switcher button {
       border: 0; background: transparent; color: var(--muted);
       font-weight: 700; font-size: 0.88rem; padding: 0.55rem 1.2rem; border-radius: 999px;
-      cursor: pointer; transition: background 240ms ease, color 240ms ease;
+      cursor: pointer; transition: background 280ms ease, color 280ms ease;
     }
     .switcher button.is-active { background: var(--accent); color: #06180B; }
 
@@ -92,25 +91,20 @@
       color: #fff; border: 1px solid rgba(255, 255, 255, 0.24);
       background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px);
       padding: 0.65rem 1.35rem; border-radius: 999px;
-      transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
+      transition: background 240ms ease, border-color 240ms ease, transform 240ms ease;
     }
     .cta:hover { background: var(--accent); border-color: var(--accent); color: #051A0A; transform: translateY(-2px); }
 
     .auto-btn {
-      border: 1px solid var(--line); background: rgba(14, 21, 16, 0.76); color: var(--muted);
+      border: 1px solid var(--line); background: rgba(14, 21, 16, 0.78); color: var(--muted);
       padding: 0.62rem 1rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
       cursor: pointer; backdrop-filter: blur(12px);
     }
     .auto-btn.is-on { color: var(--accent); border-color: var(--accent); }
-    .hint { font-size: 0.76rem; color: rgba(158, 176, 162, 0.65); }
-
-    @media (max-width: 640px) {
-      .switcher button { padding: 0.48rem 0.9rem; font-size: 0.82rem; }
-    }
   </style>
 </head>
 <body>
-  <canvas id="stage" aria-label="Animación de partículas transformándose entre los logos de trebol-it, trebol-gt y trebol-ai"></canvas>
+  <canvas id="stage" aria-label="Transformación suave de partículas entre trebol-it, trebol-gt y trebol-ai"></canvas>
 
   <header class="topbar">
     <a href="../index.html" class="brand" aria-label="Somos Trebol">
@@ -141,7 +135,6 @@
       <a id="hero-cta" class="cta" href="https://trebol-it.com" target="_blank" rel="noopener noreferrer">Ir a trebol-it ↗</a>
       <button type="button" id="auto-btn" class="auto-btn is-on" aria-pressed="true">Auto: ON</button>
     </div>
-    <span class="hint">Mueve el cursor sobre las partículas o usa las flechas ← →</span>
   </main>
 
   <script src="../shared/trebol-data.js"></script>
@@ -155,15 +148,17 @@
           src: '../assets/img/trebol-it.webp',
           url: 'https://trebol-it.com',
           accent: '#5FE06F',
-          palette: [[255, 255, 255], [95, 224, 111], [161, 201, 255]],
+          glowColor: 'rgba(95, 224, 111, 0.95)',
+          warmSprite: 0, // green/blue sprite
           titleKey: 'hero_1_title', subKey: 'hero_1_subtitle', ctaKey: 'hero_1_cta'
         },
         {
           key: 'gt',
           src: '../assets/img/trebol-gt.webp',
           url: 'https://trebol-gt.com',
-          accent: '#FFD27A',
-          palette: [[255, 255, 255], [255, 210, 122], [255, 123, 80]],
+          accent: '#FFC76A',
+          glowColor: 'rgba(255, 199, 106, 0.95)',
+          warmSprite: 1, // gold/coral sprite
           titleKey: 'hero_2_title', subKey: 'hero_2_subtitle', ctaKey: 'hero_2_cta'
         },
         {
@@ -171,9 +166,33 @@
           src: '../assets/img/trebol-ai.webp',
           url: 'https://trebol-ai.com',
           accent: '#CFBDFF',
-          palette: [[255, 255, 255], [207, 189, 255], [139, 92, 246]],
+          glowColor: 'rgba(182, 148, 255, 0.95)',
+          warmSprite: 2, // violet/ice sprite
           titleKey: 'hero_3_title', subKey: 'hero_3_subtitle', ctaKey: 'hero_3_cta'
         }
+      ];
+
+      // Pre-render crisp soft-glow star sprites (white core + luminous bloom)
+      function makeGlowSprite(r, g, b) {
+        var c = document.createElement('canvas');
+        c.width = 48; c.height = 48;
+        var gctx = c.getContext('2d');
+        var grad = gctx.createRadialGradient(24, 24, 0, 24, 24, 24);
+        grad.addColorStop(0.00, 'rgba(255,255,255,1)');
+        grad.addColorStop(0.18, 'rgba(255,255,255,0.92)');
+        grad.addColorStop(0.42, 'rgba(' + r + ',' + g + ',' + b + ',0.52)');
+        grad.addColorStop(0.75, 'rgba(' + r + ',' + g + ',' + b + ',0.12)');
+        grad.addColorStop(1.00, 'rgba(' + r + ',' + g + ',' + b + ',0)');
+        gctx.fillStyle = grad;
+        gctx.fillRect(0, 0, 48, 48);
+        return c;
+      }
+
+      var SPRITES = [
+        makeGlowSprite(95, 224, 130),   // trebol-it (emerald luminous)
+        makeGlowSprite(255, 190, 92),   // trebol-gt (warm gold/coral luminous)
+        makeGlowSprite(190, 155, 255),  // trebol-ai (violet/ice luminous)
+        makeGlowSprite(255, 255, 255)   // crisp white star
       ];
 
       var canvas = document.getElementById('stage');
@@ -181,9 +200,9 @@
       var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
       var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      var PARTICLE_COUNT = 2200;
+      var COUNT = 3200;
       var particles = [];
-      var stars = [];
+      var embers = [];
       var targets = [[], [], []];
       var images = [];
       var currentIdx = 0;
@@ -191,7 +210,13 @@
       var autoplay = !reduced;
       var autoTimer = null;
       var pointer = { x: -9999, y: -9999, active: false };
-      var morphBoost = 0;
+      var morphStart = 0;
+      var morphing = false;
+      var MORPH_DURATION = 1900; // silky slow transition
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
 
       function resize() {
         W = window.innerWidth;
@@ -200,32 +225,32 @@
         canvas.height = H * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        // Ambient star dust
-        stars = [];
-        for (var i = 0; i < 140; i++) {
-          stars.push({
+        embers = [];
+        for (var i = 0; i < 160; i++) {
+          embers.push({
             x: Math.random() * W,
             y: Math.random() * H,
-            r: 0.6 + Math.random() * 1.4,
-            a: 0.15 + Math.random() * 0.55,
-            vy: 0.04 + Math.random() * 0.12
+            size: 1.5 + Math.random() * 4.5,
+            speed: 0.06 + Math.random() * 0.16,
+            alpha: 0.12 + Math.random() * 0.45,
+            phase: Math.random() * Math.PI * 2,
+            spriteIdx: Math.random() > 0.35 ? 3 : 1
           });
         }
 
         if (images.length === UNITS.length && images.every(Boolean)) {
           sampleAllLogos();
-          assignTargets(currentIdx, true);
+          setTargets(currentIdx, true);
         }
       }
 
-      // Sample visible pixels from each real logo image WITHOUT clipping
       function sampleLogo(img) {
         var off = document.createElement('canvas');
-        var maxW = Math.min(W * 0.80, 960);
-        var maxH = Math.min(H * 0.34, 240);
+        var maxW = Math.min(W * 0.78, 920);
+        var maxH = Math.min(H * 0.30, 220);
         var ratio = Math.min(maxW / img.width, maxH / img.height);
-        var dw = Math.max(120, Math.round(img.width * ratio));
-        var dh = Math.max(30, Math.round(img.height * ratio));
+        var dw = Math.max(160, Math.round(img.width * ratio));
+        var dh = Math.max(36, Math.round(img.height * ratio));
 
         off.width = dw;
         off.height = dh;
@@ -235,90 +260,74 @@
 
         var data = octx.getImageData(0, 0, dw, dh).data;
         var pts = [];
-        var step = dw > 700 ? 3 : 2;
         var ox = (W - dw) / 2;
-        var oy = (H - dh) / 2 - H * 0.07;
+        var oy = (H - dh) / 2 - H * 0.06;
+        var step = dw > 680 ? 2 : 2;
 
         for (var y = 0; y < dh; y += step) {
           for (var x = 0; x < dw; x += step) {
             var idx = (y * dw + x) * 4;
             var a = data[idx + 3];
-            var r = data[idx], g = data[idx + 1], b = data[idx + 2];
-            var bright = r + g + b;
-            // Support both transparent PNG/WEBP and dark-on-light images
-            if (a > 90 && bright > 40) {
-              pts.push({ x: ox + x, y: oy + y });
-            } else if (a > 200 && bright < 650 && y > 0 && x > 0) {
-              pts.push({ x: ox + x, y: oy + y });
+            var bright = data[idx] + data[idx + 1] + data[idx + 2];
+            if (a > 120 && bright > 30) {
+              pts.push({ x: ox + x, y: oy + y, nx: x / dw });
             }
           }
         }
 
-        // Fallback in case image is inverted/opaque
-        if (pts.length < 150) {
+        // Fallback for any dark-on-light asset
+        if (pts.length < 300) {
           for (var yy = 0; yy < dh; yy += step) {
             for (var xx = 0; xx < dw; xx += step) {
               var id = (yy * dw + xx) * 4;
-              if (data[id + 3] > 60) {
-                pts.push({ x: ox + xx, y: oy + yy });
-              }
+              if (data[id + 3] > 80) pts.push({ x: ox + xx, y: oy + yy, nx: xx / dw });
             }
           }
         }
 
-        // Shuffle for smooth organic morphing across the entire logo
-        for (var i = pts.length - 1; i > 0; i--) {
-          var j = Math.floor(Math.random() * (i + 1));
-          var tmp = pts[i]; pts[i] = pts[j]; pts[j] = tmp;
-        }
+        // Sort smoothly left-to-right so particles glide like a sleek wave instead of crossing chaotically
+        pts.sort(function (p1, p2) { return (p1.x - p2.x) || (p1.y - p2.y); });
         return pts;
       }
 
       function sampleAllLogos() {
-        for (var i = 0; i < UNITS.length; i++) {
-          targets[i] = sampleLogo(images[i]);
-        }
+        for (var i = 0; i < UNITS.length; i++) targets[i] = sampleLogo(images[i]);
       }
 
       function initParticles() {
         particles = [];
-        var pal = UNITS[0].palette;
-        for (var i = 0; i < PARTICLE_COUNT; i++) {
-          var c = pal[i % pal.length];
+        for (var i = 0; i < COUNT; i++) {
+          var cx = W * 0.5 + (Math.random() - 0.5) * W * 0.55;
+          var cy = H * 0.44 + (Math.random() - 0.5) * H * 0.25;
           particles.push({
-            x: W * 0.5 + (Math.random() - 0.5) * W * 0.7,
-            y: H * 0.45 + (Math.random() - 0.5) * H * 0.5,
-            vx: 0, vy: 0,
-            tx: W * 0.5, ty: H * 0.45,
-            r: 1.15 + Math.random() * 1.45,
-            cr: c[0], cg: c[1], cb: c[2],
-            tr: c[0], tg: c[1], tb: c[2],
-            phase: Math.random() * Math.PI * 2
+            x: cx, y: cy,
+            sx: cx, sy: cy,
+            tx: cx, ty: cy,
+            delay: (i / COUNT) * 0.28, // smooth staggered left-to-right sweep
+            size: (i % 5 === 0) ? (8 + Math.random() * 5) : (4.2 + Math.random() * 3.8),
+            alpha: (i % 5 === 0) ? 0.92 : (0.52 + Math.random() * 0.35),
+            phase: Math.random() * Math.PI * 2,
+            isCore: Math.random() < 0.36
           });
         }
       }
 
-      function assignTargets(idx, instant) {
+      function setTargets(idx, instant) {
         var pts = targets[idx];
-        var pal = UNITS[idx].palette;
         if (!pts || !pts.length) return;
-        morphBoost = 1;
+        morphStart = performance.now();
+        morphing = !instant;
 
         for (var i = 0; i < particles.length; i++) {
           var p = particles[i];
-          var pt = pts[i % pts.length];
-          var c = pal[Math.floor(Math.random() * pal.length)];
-          p.tx = pt.x + (Math.random() - 0.5) * 1.6;
-          p.ty = pt.y + (Math.random() - 0.5) * 1.6;
-          p.tr = c[0]; p.tg = c[1]; p.tb = c[2];
-          if (instant) {
-            p.x = p.tx; p.y = p.ty;
-            p.cr = p.tr; p.cg = p.tg; p.cb = p.tb;
-          } else {
-            // Subtle swirl burst so the transformation feels alive
-            p.vx += (Math.random() - 0.5) * 3.8;
-            p.vy += (Math.random() - 0.5) * 3.8;
-          }
+          var ptIdx = Math.floor((i / particles.length) * pts.length);
+          var pt = pts[Math.min(ptIdx, pts.length - 1)];
+          p.sx = p.x;
+          p.sy = p.y;
+          p.tx = pt.x;
+          p.ty = pt.y;
+          p.delay = pt.nx * 0.30; // gentle left-to-right silky wave
+          if (instant) { p.x = p.tx; p.y = p.ty; }
         }
       }
 
@@ -340,86 +349,90 @@
       }
 
       function setLogo(idx) {
+        if (idx === currentIdx && morphing) return;
         currentIdx = (idx + UNITS.length) % UNITS.length;
-        assignTargets(currentIdx, reduced);
+        setTargets(currentIdx, reduced);
         updateHUD();
       }
 
       function resetAuto() {
         if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
-        if (autoplay) {
-          autoTimer = setInterval(function () { setLogo(currentIdx + 1); }, 4200);
-        }
+        if (autoplay) autoTimer = setInterval(function () { setLogo(currentIdx + 1); }, 5200);
       }
 
       function tick(now) {
         var t = now * 0.001;
+        ctx.globalCompositeOperation = 'source-over';
         ctx.clearRect(0, 0, W, H);
 
-        // Background star dust
-        for (var s = 0; s < stars.length; s++) {
-          var st = stars[s];
+        // Luminous additive blending for crisp authentic glow
+        ctx.globalCompositeOperation = 'lighter';
+
+        // Ambient drifting dust / stars
+        for (var e = 0; e < embers.length; e++) {
+          var em = embers[e];
           if (!reduced) {
-            st.y -= st.vy;
-            if (st.y < -4) { st.y = H + 4; st.x = Math.random() * W; }
+            em.y -= em.speed;
+            if (em.y < -12) { em.y = H + 12; em.x = Math.random() * W; }
           }
-          ctx.fillStyle = 'rgba(255,255,255,' + (st.a * (0.75 + 0.25 * Math.sin(t * 2 + s))).toFixed(3) + ')';
-          ctx.beginPath();
-          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-          ctx.fill();
+          var tw = 0.72 + 0.28 * Math.sin(t * 2.1 + em.phase);
+          ctx.globalAlpha = em.alpha * tw;
+          var espr = SPRITES[em.spriteIdx];
+          ctx.drawImage(espr, em.x - em.size, em.y - em.size, em.size * 2, em.size * 2);
         }
 
         // Logo particles
-        var spring = reduced ? 1 : 0.085;
-        var damp = 0.78;
-        morphBoost *= 0.96;
+        var elapsed = (now - morphStart) / MORPH_DURATION;
+        var unitSprite = SPRITES[UNITS[currentIdx].warmSprite];
+        var whiteSprite = SPRITES[3];
 
         for (var i = 0; i < particles.length; i++) {
           var p = particles[i];
+          var px, py;
 
-          if (reduced) {
-            p.x = p.tx; p.y = p.ty;
-            p.cr = p.tr; p.cg = p.tg; p.cb = p.tb;
+          if (morphing && !reduced) {
+            var localT = Math.max(0, Math.min(1, (elapsed - p.delay) / 0.70));
+            var k = easeInOutCubic(localT);
+            // Gentle arc lift during morph so particles flow smoothly around each other
+            var arc = Math.sin(localT * Math.PI) * (p.isCore ? -14 : 14);
+            px = p.sx + (p.tx - p.sx) * k;
+            py = p.sy + (p.ty - p.sy) * k + arc;
+            p.x = px; p.y = py;
           } else {
-            var driftX = Math.sin(t * 1.6 + p.phase) * (0.45 + morphBoost * 1.2);
-            var driftY = Math.cos(t * 1.4 + p.phase) * (0.45 + morphBoost * 1.2);
-
-            p.vx += ((p.tx + driftX) - p.x) * spring;
-            p.vy += ((p.ty + driftY) - p.y) * spring;
-
-            // Gentle pointer ripple
-            if (pointer.active) {
-              var dx = p.x - pointer.x;
-              var dy = p.y - pointer.y;
-              var dist = Math.sqrt(dx * dx + dy * dy);
-              if (dist < 110 && dist > 0.1) {
-                var f = (1 - dist / 110) * 5.2;
-                p.vx += (dx / dist) * f;
-                p.vy += (dy / dist) * f;
-              }
-            }
-
-            p.vx *= damp;
-            p.vy *= damp;
-            p.x += p.vx;
-            p.y += p.vy;
-
-            p.cr += (p.tr - p.cr) * 0.08;
-            p.cg += (p.tg - p.cg) * 0.08;
-            p.cb += (p.tb - p.cb) * 0.08;
+            // Very subtle calm breathing at rest
+            var bx = reduced ? 0 : Math.sin(t * 1.1 + p.phase) * 0.55;
+            var by = reduced ? 0 : Math.cos(t * 0.9 + p.phase) * 0.55;
+            px = p.tx + bx;
+            py = p.ty + by;
+            p.x += (px - p.x) * 0.14;
+            p.y += (py - p.y) * 0.14;
+            px = p.x; py = p.y;
           }
 
-          var rr = Math.round(p.cr), gg = Math.round(p.cg), bb = Math.round(p.cb);
-          ctx.fillStyle = 'rgba(' + rr + ',' + gg + ',' + bb + ',0.92)';
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
+          // Very soft cursor ripple
+          if (pointer.active && !reduced) {
+            var dx = px - pointer.x;
+            var dy = py - pointer.y;
+            var d = Math.sqrt(dx * dx + dy * dy);
+            if (d < 85 && d > 0.1) {
+              var push = (1 - d / 85) * 14;
+              px += (dx / d) * push;
+              py += (dy / d) * push;
+            }
+          }
+
+          var twinkle = 0.86 + 0.14 * Math.sin(t * 2.4 + p.phase);
+          ctx.globalAlpha = p.alpha * twinkle;
+          var spr = p.isCore ? whiteSprite : unitSprite;
+          var half = p.size * 0.5;
+          ctx.drawImage(spr, px - half, py - half, p.size, p.size);
         }
 
+        if (morphing && elapsed >= 1.05) morphing = false;
+        ctx.globalAlpha = 1;
         requestAnimationFrame(tick);
       }
 
-      // Events
       document.querySelectorAll('[data-logo]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           setLogo(parseInt(btn.getAttribute('data-logo'), 10) || 0);
@@ -453,14 +466,12 @@
         if (e.key === 'ArrowRight') { setLogo(currentIdx + 1); resetAuto(); }
         if (e.key === 'ArrowLeft') { setLogo(currentIdx - 1); resetAuto(); }
       });
-
       window.addEventListener('pointermove', function (e) {
         pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
       }, { passive: true });
       window.addEventListener('pointerleave', function () { pointer.active = false; });
       window.addEventListener('resize', resize, { passive: true });
 
-      // Load real logo images and start
       resize();
       initParticles();
       var loaded = 0;
@@ -472,7 +483,7 @@
           loaded++;
           if (loaded === UNITS.length) {
             sampleAllLogos();
-            assignTargets(0, false);
+            setTargets(0, true);
             updateHUD();
             resetAuto();
           }
