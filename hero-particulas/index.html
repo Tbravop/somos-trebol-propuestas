@@ -423,11 +423,11 @@
           startCol[i * 3] = col[i * 3]; startCol[i * 3 + 1] = col[i * 3 + 1]; startCol[i * 3 + 2] = col[i * 3 + 2];
           targetCol[i * 3] = pt.r; targetCol[i * 3 + 1] = pt.g; targetCol[i * 3 + 2] = pt.b;
 
-          // Graceful 3D swirl Bezier control point perpendicular to path
+          // Wide lush dispersal arc during logo transitions (matches the rich first-load entrance!)
           var dx = pt.x - sx, dy = pt.y - sy;
           var dist = Math.sqrt(dx * dx + dy * dy) + 1;
           var perpX = -dy / dist, perpY = dx / dist;
-          var swirl = (Math.sin(phases[i] * 3.1) * 0.65 + (i % 2 === 0 ? 0.35 : -0.35)) * Math.min(115, 24 + dist * 0.22);
+          var swirl = (Math.sin(phases[i] * 3.1) * 0.8 + (i % 2 === 0 ? 0.55 : -0.55)) * Math.min(340, 120 + dist * 0.42);
           ctrlPos[i * 2] = (sx + pt.x) * 0.5 + perpX * swirl;
           ctrlPos[i * 2 + 1] = (sy + pt.y) * 0.5 + perpY * swirl;
 
@@ -579,7 +579,7 @@
 
         var elapsed = (now - morphStart) / MORPH_MS;
         var ptrSpeed = Math.min(28, Math.sqrt(ptr.vx * ptr.vx + ptr.vy * ptr.vy));
-        var radius = ptr.down ? 250 : (195 + ptrSpeed * 2.1);
+        var radius = ptr.down ? 125 : (98 + ptrSpeed * 0.9);
         var radiusSq = radius * radius;
 
         // Update logo particles (pure particles, 100% fluid physics, zero flat ghost image!)
@@ -625,7 +625,7 @@
               var falloff = 1 - d / radius;
               var soft = falloff * falloff;
               var ang = phases[i] * 7.3 + Math.sin(t * 0.4 + phases[i]) * 0.5;
-              var scatter = (ptr.down ? 120 : 72) * (0.35 + (i % 17) / 17) * soft;
+              var scatter = (ptr.down ? 58 : 34) * (0.35 + (i % 17) / 17) * soft;
               px += Math.cos(ang) * scatter;
               py += Math.sin(ang) * scatter;
               pz = Math.max(pz, soft * 0.55);
