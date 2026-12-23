@@ -3,118 +3,207 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Somos Trebol: Impulso Cromático</title>
-  <meta name="description" content="Diseño energético que combina blanco puro con acentos de color de marca.">
-  <meta property="og:title" content="Somos Trebol: Impulso Cromático">
-  <meta property="og:description" content="Diseño energético que combina blanco puro con acentos de color de marca.">
-  <meta property="og:image" content="../assets/img/pilares.webp">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../assets/img/favicon-trebol.png" type="image/png">
+  <title>Impulso Poster — Somos Trebol</title>
+  <meta name="description" content="Somos Trebol en póster suizo de bloques de color saturados, línea de tiempo horizontal de pilares y banda esmeralda.">
+  <meta property="og:title" content="Impulso Poster — Somos Trebol">
+  <meta property="og:description" content="Somos Trebol en póster suizo de bloques de color saturados, línea de tiempo horizontal de pilares y banda esmeralda.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="../assets/img/favicon-trebol.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:'Roboto',system-ui,sans-serif;overflow-x:hidden;line-height:1.6}
+h1,h2,h3,h4,.display{font-family:'Quicksand',system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+.skip-link{position:fixed;top:-100px;left:16px;z-index:200;background:#006E23;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;font-size:.875rem}
+.skip-link:focus{top:16px}
+.hub-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-size:.8rem;font-weight:700;border:1px solid currentColor;opacity:.85;transition:opacity .2s}
+.hub-pill:hover{opacity:1}
+.lang-sw{display:inline-flex;gap:4px;padding:3px;border-radius:999px}
+.lang-btn{border:0;background:transparent;padding:5px 10px;border-radius:999px;font-size:.75rem;font-weight:700;color:inherit;opacity:.65;transition:all .2s}
+.lang-btn[aria-pressed="true"]{opacity:1;background:#1AA83F;color:#fff}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.hdr{position:sticky;top:0;z-index:80;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hdr--dark{background:rgba(14,21,14,.86);border-bottom:1px solid rgba(95,224,111,.14);color:#F3F8F3}
+.hdr--light{background:rgba(255,255,255,.9);border-bottom:1px solid rgba(14,21,14,.08);color:#0E150E}
+.hdr--dark .hdr__logo img{filter:brightness(0) invert(1)}
+.hdr__in{max-width:1280px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hdr__nav{display:flex;gap:24px;font-size:.9rem;font-weight:600}
+.hdr__nav a{opacity:.82;transition:opacity .2s,color .2s}
+.hdr__nav a:hover{opacity:1;color:#1AA83F}
+.hdr__act{display:flex;align-items:center;gap:10px}
+@media(max-width:900px){.hdr__nav{display:none}}
+
+body{background:#FFFFFF;color:#0E150E}
+.p39-hero{max-width:1280px;margin:0 auto;padding:48px 24px 36px}
+.p39-poster-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-bottom:32px;border-bottom:2px solid #0E150E}
+.p39-h1{font-size:clamp(2.8rem,6.4vw,5.4rem);line-height:.96;font-weight:700;max-width:14ch}
+.p39-meta{max-width:36ch;display:grid;gap:12px}
+.p39-meta p{color:#3B3B3B;font-size:1.05rem}
+.p39-blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.p39-blk{border-radius:22px;padding:32px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:240px;transition:transform .25s}
+.p39-blk:hover{transform:translateY(-6px)}
+.p39-blk img{height:34px;width:auto;object-fit:contain;filter:brightness(0) invert(1);align-self:flex-start}
+.p39-blk h2{font-size:1.45rem;margin-top:16px}
+.p39-blk p{font-size:.93rem;opacity:.9;margin:8px 0 18px}
+.p39-blk a{width:fit-content;padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:.86rem}
+
+.p39-sec{max-width:1280px;margin:0 auto;padding:84px 24px}
+.p39-sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:32px}
+.p39-scard{border:1px solid rgba(14,21,14,.12);border-top:5px solid var(--c);border-radius:16px;padding:26px;display:grid;gap:14px;align-content:space-between}
+.p39-scard img{height:34px;width:auto;object-fit:contain}
+.p39-scard p{font-size:.93rem;color:#3B3B3B}
+.p39-scard a{font-weight:700;color:#006E23}
+
+.p39-timeline{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px;padding-top:28px}
+.p39-timeline::before{content:"";position:absolute;top:10px;left:0;right:0;height:3px;background:#1AA83F}
+.p39-node{position:relative;display:grid;gap:14px}
+.p39-node::before{content:"";position:absolute;top:-26px;left:0;width:16px;height:16px;border-radius:50%;background:#006E23;border:4px solid #DCF5E2}
+.p39-node img{width:100%;height:210px;object-fit:cover;border-radius:16px}
+.p39-node h3{font-size:1.45rem;color:#006E23}
+.p39-node p{color:#3B3B3B;font-size:.94rem}
+
+.p39-about-band{background:#006E23;color:#fff;padding:84px 24px}
+.p39-about-in{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.p39-about-in img{width:100%;height:340px;object-fit:cover;border-radius:24px}
+
+.p39-ftr{max-width:1280px;margin:0 auto;padding:84px 24px 56px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
+.p39-ftr h2{font-size:clamp(2.2rem,4.5vw,3.6rem);color:#006E23}
+.p39-ftr a{padding:16px 32px;border-radius:999px;background:#0E150E;color:#fff;font-weight:700}
+
+@media(max-width:920px){
+  .p39-blocks,.p39-sgrid,.p39-timeline,.p39-about-in{grid-template-columns:1fr}
+  .p39-timeline::before,.p39-node::before{display:none}
+  .p39-timeline{padding-top:0}
+}
+</style>
 </head>
 <body>
-
-  <a class="skip-link" href="#primary" data-i18n="skip_link">Saltar al contenido principal</a>
-  <header id="site-header" class="hdr ">
+  <a href="#main-content" class="skip-link">Ir al contenido principal</a>
+  <header class="hdr hdr--light">
     <div class="hdr__in">
-      <a href="#inicio" class="hdr__logo" aria-label="Somos Trebol">
-        <img src="../assets/img/logo-trebol.png" alt="Somos Trebol" width="130" height="37">
+      <a href="#hero" class="hdr__logo" aria-label="Somos Trebol Inicio">
+        <img src="../assets/img/logo-trebol.png" alt="Somos Trebol" width="128" height="34">
       </a>
-      <nav class="hdr__nav" aria-label="Navegación principal">
+      <nav class="hdr__nav" aria-label="Principal">
         <a href="#marca" data-i18n="nav_brands">Marcas</a>
         <a href="#pilares" data-i18n="nav_pillars">Nuestros Pilares</a>
         <a href="#nosotros" data-i18n="nav_about">Sobre nosotros</a>
         <a href="#contactanos" data-i18n="nav_contact">Contáctanos</a>
       </nav>
       <div class="hdr__act">
+        
         <a href="../index.html" class="hub-pill">Propuestas</a>
-        <div class="lang" role="group" aria-label="Idioma">
-          <button type="button" data-lang="en" aria-pressed="false">EN</button>
-          <button type="button" data-lang="pt" aria-pressed="false">PT</button>
-          <button type="button" class="is-active" data-lang="es" aria-pressed="true">ES</button>
+        <div class="lang-sw" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="pt" aria-pressed="false">PT</button>
         </div>
-        <button type="button" class="burger js-burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
       </div>
     </div>
   </header>
-  <nav class="mobile js-mobile" aria-hidden="true">
-    <a href="#marca" data-i18n="nav_brands">Marcas</a>
-    <a href="#pilares" data-i18n="nav_pillars">Nuestros Pilares</a>
-    <a href="#nosotros" data-i18n="nav_about">Sobre nosotros</a>
-    <a href="#contactanos" data-i18n="nav_contact">Contáctanos</a>
-    <a href="../index.html">Propuestas</a>
-  </nav>
-  <main id="primary">
-    <section id="inicio" class="z-hero z-hero--8" style="--hbg:#FFFFFF;--hc2:#EFEDF8;--ha:#5427B4">
-      <div class="container z-grid">
-        <div class="z-copy">
-          <h1 data-i18n="about_title">Más de 30 años innovando en grandes y medias empresas.</h1>
-          <p data-i18n="about_copy">Con más de 30 años impulsando la evolución digital, Trebol es un Partner Tecnológico Estratégico que combina experiencia en diferentes industrias, equipos multidisciplinarios e innovación continua para transformar retos complejos en soluciones de valor tangible.</p>
-          <a class="z-cta" href="#contactanos" data-i18n="nav_contact">Contáctanos</a>
+  <main id="main-content">
+    <section id="hero" class="p39-hero">
+      <div class="p39-poster-top">
+        <h1 class="p39-h1" data-i18n="hero_1_title">Desarrollo de software a medida</h1>
+        <div class="p39-meta">
+          <span style="font-weight:700;color:#006E23">Somos Trebol · 30+ años innovando</span>
+          <p data-i18n="hero_1_subtitle">Tenemos una alta gama de tecnologías a disposición para adaptarnos a los objetivos de tu negocio.</p>
         </div>
-        <div class="z-units">
-          <a class="z-unit z-u1" href="https://trebol-it.com" target="_blank" rel="noopener noreferrer"><img src="../assets/img/trebol-it.webp" alt="trebol-it" width="126" height="21"><strong data-i18n="hero_1_title">Desarrollo de software a medida</strong><span data-i18n="hero_1_cta">Ir a trebol-it</span></a>
-          <a class="z-unit z-u2" href="https://trebol-gt.com" target="_blank" rel="noopener noreferrer"><img src="../assets/img/trebol-gt.webp" alt="trebol-gt" width="126" height="21"><strong data-i18n="hero_2_title">Staffing TI</strong><span data-i18n="hero_2_cta">Ir a trebol-gt</span></a>
-          <a class="z-unit z-u3" href="https://trebol-ai.com" target="_blank" rel="noopener noreferrer"><img src="../assets/img/trebol-ai.webp" alt="trebol-ai" width="126" height="21"><strong data-i18n="hero_3_title">Utiliza AI</strong><span data-i18n="hero_3_cta">Ir a trebol-ai</span></a>
-        </div>
+      </div>
+      <div class="p39-blocks">
+        <article class="p39-blk" style="background:#1A5084"><img src="../assets/img/trebol-it.webp" alt="trebol-it" width="130" height="34"><div><h2 data-i18n="hero_1_title">Desarrollo de software a medida</h2><p data-i18n="hero_1_subtitle">Tenemos una alta gama de tecnologías a disposición para adaptarnos a los objetivos de tu negocio.</p></div><a href="https://trebol-it.com/" target="_blank" rel="noopener" data-i18n="hero_1_cta">Ir a trebol-it →</a></article>
+        <article class="p39-blk" style="background:#D95529"><img src="../assets/img/trebol-gt.webp" alt="trebol-gt" width="130" height="34"><div><h2 data-i18n="hero_2_title">Staffing TI</h2><p data-i18n="hero_2_subtitle">Te conectamos con personas validadas y listas para trabajar contigo.</p></div><a href="https://trebol-gt.com/" target="_blank" rel="noopener" data-i18n="hero_2_cta">Ir a trebol-gt →</a></article>
+        <article class="p39-blk" style="background:#5427B4"><img src="../assets/img/trebol-ai.webp" alt="trebol-ai" width="130" height="34"><div><h2 data-i18n="hero_3_title">Utiliza AI</h2><p data-i18n="hero_3_subtitle">La inteligencia artificial te espera</p></div><a href="https://trebol-ai.com/" target="_blank" rel="noopener" data-i18n="hero_3_cta">Ir a trebol-ai →</a></article>
       </div>
     </section>
-    
-  <section id="marca" class="sec sec--light">
-    <div class="container">
-      <h2 class="h2 js-reveal" data-i18n="brands_title">Nuestras Marcas</h2>
-      <div class="brand-grid">
-        <article class="bcard js-reveal" style="--c:#1AA83F;--t:#EBF5EC"><div class="bcard__logo"><img src="../assets/img/signia.webp" alt="Signia" width="100" height="40" loading="lazy"></div><h3>Signia</h3><p data-i18n="brand_signia_desc">Crea, emite y gestiona insignias digitales.</p><a href="https://in-signia.io" target="_blank" rel="noopener noreferrer"><span data-i18n="brand_visit">Ir al sitio</span> ↗</a></article>
-        <article class="bcard js-reveal" style="--c:#1A5084;--t:#EEF4F9"><div class="bcard__logo"><img src="../assets/img/brider.webp" alt="Brider" width="171" height="38" loading="lazy"></div><h3>Brider</h3><p data-i18n="brand_brider_desc">Administrar la cartera de una corredora en todo el ciclo de vida de un seguro.</p><a href="https://in-signia.io" target="_blank" rel="noopener noreferrer"><span data-i18n="brand_visit">Ir al sitio</span> ↗</a></article>
-        <article class="bcard js-reveal" style="--c:#5427B4;--t:#EFEDF8"><div class="bcard__logo"><img src="../assets/img/deltacero.webp" alt="Delta Cero" width="168" height="38" loading="lazy"></div><h3>Delta Cero</h3><p data-i18n="brand_deltacero_desc">Centro de Investigación Aplicada en Modernización de Aplicaciones.</p><a href="https://in-signia.io" target="_blank" rel="noopener noreferrer"><span data-i18n="brand_visit">Ir al sitio</span> ↗</a></article>
-        <article class="bcard js-reveal" style="--c:#A63A14;--t:#FFF4ED"><div class="bcard__logo"><img src="../assets/img/stackbio.webp" alt="Stackbio" width="100" height="39" loading="lazy"></div><h3>Stackbio</h3><p data-i18n="brand_stackbio_desc">Gestión del talento TI con base en las competencias de cada profesional.</p><a href="https://in-signia.io" target="_blank" rel="noopener noreferrer"><span data-i18n="brand_visit">Ir al sitio</span> ↗</a></article>
+
+    <section id="marca" class="p39-sec">
+      <h2 style="font-size:clamp(2rem,3.6vw,3rem)" data-i18n="brands_title">Marcas</h2>
+      <div class="p39-sgrid">
+        <article class="p39-scard" style="--c:#1A5084"><img src="../assets/img/signia.webp" alt="Signia" width="130" height="34"><p data-i18n="brand_signia_desc">Crea, emite y gestiona insignias digitales.</p><a href="https://signia.cl/" target="_blank" rel="noopener">Signia →</a></article>
+        <article class="p39-scard" style="--c:#1AA83F"><img src="../assets/img/brider.webp" alt="Brider" width="130" height="34"><p data-i18n="brand_brider_desc">Administrar la cartera de una corredora en todo el ciclo de vida de un seguro.</p><a href="https://brider.cl/" target="_blank" rel="noopener">Brider →</a></article>
+        <article class="p39-scard" style="--c:#FF7B50"><img src="../assets/img/deltacero.webp" alt="DeltaCero" width="130" height="34"><p data-i18n="brand_deltacero_desc">Centro de Investigación Aplicada en Modernización de Aplicaciones.</p><a href="https://deltacero.com/" target="_blank" rel="noopener">DeltaCero →</a></article>
+        <article class="p39-scard" style="--c:#5427B4"><img src="../assets/img/stackbio.webp" alt="StackBio" width="130" height="34"><p data-i18n="brand_stackbio_desc">Gestión del talento TI con base en las competencias de cada profesional.</p><a href="https://stackbio.io/" target="_blank" rel="noopener">StackBio →</a></article>
       </div>
-    </div>
-  </section>
-  <section id="pilares" class="sec sec--soft">
-    <div class="container">
-      <div class="phead js-reveal">
-        <h2 class="h2" data-i18n="pillars_title">Nuestros Pilares</h2>
-        <p data-i18n="pillars_intro">Son la base de cómo pensamos y trabajamos. Guían la forma en que nos relacionamos con nuestros clientes y equipos, siempre buscando un impacto positivo y duradero.</p>
+    </section>
+
+    <section id="pilares" class="p39-sec">
+      <h2 style="font-size:clamp(2rem,3.6vw,3rem)" data-i18n="pillars_title">Nuestros Pilares</h2>
+      <div class="p39-timeline">
+        <article class="p39-node"><img src="../assets/img/pilar-anticipacion.webp" alt="Anticipación" width="400" height="210"><h3 data-i18n="pillar_1_title">Anticipación</h3><p data-i18n="pillar_1_text">Exploramos las tendencias y las transformamos en oportunidades.</p></article>
+        <article class="p39-node"><img src="../assets/img/pilar-aprendizaje.webp" alt="Aprendizaje" width="400" height="210"><h3 data-i18n="pillar_2_title">Aprendizaje</h3><p data-i18n="pillar_2_text">Capacitación continua con foco en tecnología, motivación y compromiso.</p></article>
+        <article class="p39-node"><img src="../assets/img/pilar-innovacion.webp" alt="Innovación" width="400" height="210"><h3 data-i18n="pillar_3_title">Innovación</h3><p data-i18n="pillar_3_text">Transformamos tecnologías en soluciones novedosas para nuestros clientes.</p></article>
       </div>
-      <div class="pgrid">
-        <article class="pcard js-reveal" style="--bg:#1A5084"><img src="../assets/img/pilar-anticipacion.webp" alt="" width="65" height="88" loading="lazy"><h3 data-i18n="pillar_1_title">Anticipación</h3><p data-i18n="pillar_1_text">Exploramos las tendencias y las transformamos en oportunidades.</p></article>
-        <article class="pcard js-reveal" style="--bg:#A63A14"><img src="../assets/img/pilar-aprendizaje.webp" alt="" width="65" height="92" loading="lazy"><h3 data-i18n="pillar_2_title">Aprendizaje</h3><p data-i18n="pillar_2_text">Capacitación continua con foco en tecnología, motivación y compromiso.</p></article>
-        <article class="pcard js-reveal" style="--bg:#5427B4"><img src="../assets/img/pilar-innovacion.webp" alt="" width="65" height="92" loading="lazy"><h3 data-i18n="pillar_3_title">Innovación</h3><p data-i18n="pillar_3_text">Transformamos tecnologías en soluciones novedosas para nuestros clientes.</p></article>
+    </section>
+
+    <section id="nosotros" class="p39-about-band">
+      <div class="p39-about-in">
+        <div>
+          <span style="font-family:'Quicksand',sans-serif;font-size:clamp(4rem,8vw,6.5rem);font-weight:700;line-height:.95;color:#5FE06F">30+</span>
+          <h2 style="font-size:clamp(2rem,3.6vw,3rem);margin:12px 0 16px" data-i18n="about_title">Sobre nosotros</h2>
+          <p style="font-size:1.1rem;opacity:.92" data-i18n="about_copy">Con más de 30 años impulsando la evolución digital, Trebol es un Partner Tecnológico Estratégico que combina experiencia en diferentes industrias, equipos multidisciplinarios e innovación continua para transformar retos complejos en soluciones de valor tangible.</p>
+        </div>
+        <img src="../assets/img/pilares.webp" alt="Somos Trebol" width="540" height="340">
       </div>
-    </div>
-  </section>
-  <section id="nosotros" class="sec about-sec">
-    <div class="container about-grid js-reveal">
-      <img src="../assets/img/pilares.webp" alt="Equipo Somos Trebol" width="470" height="534" loading="lazy">
-      <div>
-        <strong class="about-num">30+</strong>
-        <h2 class="h2" data-i18n="about_title">Más de 30 años innovando en grandes y medias empresas.</h2>
-        <p data-i18n="about_copy">Con más de 30 años impulsando la evolución digital, Trebol es un Partner Tecnológico Estratégico que combina experiencia en diferentes industrias, equipos multidisciplinarios e innovación continua para transformar retos complejos en soluciones de valor tangible.</p>
-      </div>
-    </div>
-  </section>
-  <footer id="contactanos" class="ftr ">
-    <div class="container ftr-grid">
-      <div class="js-reveal"><h2 data-i18n="footer_left_title">Pongamos en marcha tus ideas</h2><p data-i18n="footer_left_p1">Nuestro enfoque es ofrecer resultados de calidad que dan valor, asegurando que cada proyecto contribuya al éxito de nuestros clientes.</p><p data-i18n="footer_left_p2">Cada iniciativa es un ejercicio colaborativo, donde la comprensión de los objetivos y el éxito son nuestro compromiso.</p></div>
-      <div class="ftr-card js-reveal"><h2 data-i18n="footer_right_title">Contáctanos</h2>
-  <form class="st-form js-form" novalidate>
-    <label for="f-name" class="sr" data-i18n="form_name_label">Nombre</label>
-    <input id="f-name" name="name" type="text" required placeholder="¿Cómo te llamas?..." data-i18n-placeholder="form_name_placeholder">
-    <label for="f-email" class="sr" data-i18n="form_email_label">Correo electrónico</label>
-    <input id="f-email" name="email" type="email" required placeholder="Escribe tu correo electrónico..." data-i18n-placeholder="form_email_placeholder">
-    <label for="f-msg" class="sr" data-i18n="form_message_label">Mensaje</label>
-    <textarea id="f-msg" name="message" rows="4" required placeholder="Escríbenos tu mensaje con respecto por lo cual quieres ponerte en contacto con nosotros, ¡Lo esperamos con ansias!..." data-i18n-placeholder="form_message_placeholder"></textarea>
-    <button type="submit" class="btn-submit" data-i18n="form_submit">Enviar</button>
-    <div class="form-status js-status" role="status" aria-live="polite"></div>
-  </form></div>
-    </div>
-  </footer>
+    </section>
+
+    <footer id="contactanos" class="p39-ftr">
+      <div><h2 data-i18n="nav_contact">Contáctanos</h2><p style="color:#3B3B3B">contacto@somostrebol.com</p></div>
+      <a href="mailto:contacto@somostrebol.com" data-i18n="nav_contact">Escribir ahora →</a>
+    </footer>
   </main>
   <script src="../shared/trebol-data.js"></script>
-  <script src="app.js"></script>
+  <script>
+(function(){
+  const D = window.TREBOL_DATA;
+  function __heroList(t){
+    return [
+      { brand:'trebol-it', title:t.hero_1_title, desc:t.hero_1_subtitle, cta:t.hero_1_cta },
+      { brand:'trebol-gt', title:t.hero_2_title, desc:t.hero_2_subtitle, cta:t.hero_2_cta },
+      { brand:'trebol-ai', title:t.hero_3_title, desc:t.hero_3_subtitle, cta:t.hero_3_cta }
+    ];
+  }
+  function __pillarList(t){
+    return [
+      { title:t.pillar_1_title, desc:t.pillar_1_text },
+      { title:t.pillar_2_title, desc:t.pillar_2_text },
+      { title:t.pillar_3_title, desc:t.pillar_3_text }
+    ];
+  }
+if(D){['es','en','pt'].forEach(k=>{if(D[k]){D[k].hero=__heroList(D[k]);D[k].pillars=__pillarList(D[k]);}});}
+  if(!D) return;
+  let lang = 'es';
+  function get(obj, p){ return obj && obj[p] !== undefined ? obj[p] : p.split('.').reduce((a,k)=>a&&a[k]!==undefined?a[k]:undefined, obj); }
+  function applyLang(l){
+    lang = D[l] ? l : 'es';
+    document.documentElement.lang = lang;
+    const t = D[lang];
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const v = get(t, el.dataset.i18n);
+      if(typeof v === 'string') el.textContent = v;
+    });
+    document.querySelectorAll('.lang-btn').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.lang===lang)));
+    if(window.__onTrebolLang) window.__onTrebolLang(t, lang);
+  }
+  document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click', ()=>applyLang(b.dataset.lang)));
+  applyLang('es');
+  if(location.hash){
+    const target = document.querySelector(location.hash);
+    if(target){
+      document.documentElement.style.scrollBehavior='auto';
+      target.scrollIntoView({block:'start'});
+      requestAnimationFrame(()=>document.documentElement.style.scrollBehavior='');
+    }
+  }
+})();
+</script>
 </body>
 </html>
