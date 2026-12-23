@@ -270,7 +270,19 @@
             var idx = (y * dw + x) * 4;
             var r = data[idx], g = data[idx + 1], b = data[idx + 2], a = data[idx + 3];
             var bright = r + g + b;
-            if (a > 120 && bright > 30) {
+            if (a > 110 && bright > 20) {
+              var maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
+              var sat = maxC - minC;
+              // Neutral/gray letters -> crisp bright white on dark canvas
+              if (sat < 38) {
+                r = 248; g = 252; b = 248;
+              } else {
+                // Keep exact brand hue, boost brightness slightly so colors pop
+                var boost = maxC < 180 ? (195 / maxC) : 1.08;
+                r = Math.min(255, Math.round(r * boost));
+                g = Math.min(255, Math.round(g * boost));
+                b = Math.min(255, Math.round(b * boost));
+              }
               pts.push({ x: ox + x, y: oy + y, nx: x / dw, r: r, g: g, b: b });
             }
           }
