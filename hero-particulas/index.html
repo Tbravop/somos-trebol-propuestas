@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Somos Trebol — Hero Partículas Morphing</title>
+  <meta name="description" content="Propuesta standalone de hero con partículas luminosas que se transforman entre los logos reales de trebol-it, trebol-gt y trebol-ai.">
+  <meta property="og:title" content="Somos Trebol: Hero Partículas Morphing">
+  <meta property="og:description" content="Transformación fluida de partículas entre trebol-it, trebol-gt y trebol-ai.">
+  <link rel="icon" href="../assets/img/favicon-trebol.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050807;
+      --ink: #EEF4EE;
+      --muted: #9EB0A2;
+      --accent: #5FE06F;
+      --line: rgba(238, 244, 238, 0.14);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Roboto', system-ui, sans-serif;
+    }
+    h1, h2, button, a { font-family: 'Quicksand', system-ui, sans-serif; }
+
+    #stage {
+      position: fixed; inset: 0;
+      width: 100vw; height: 100vh; display: block;
+      background: radial-gradient(circle at 50% 44%, #101A14 0%, #050807 62%, #020303 100%);
+    }
+
+    .topbar {
+      position: fixed; inset: 0 0 auto 0; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.25rem clamp(1.25rem, 4vw, 2.75rem);
+      pointer-events: none;
+    }
+    .topbar > * { pointer-events: auto; }
+    .brand img { height: 30px; width: auto; filter: brightness(0) invert(1); display: block; opacity: 0.92; }
+    .top-actions { display: flex; align-items: center; gap: 0.75rem; }
+    .pill-link {
+      font-size: 0.8rem; font-weight: 700; color: var(--muted); text-decoration: none;
+      border: 1px solid var(--line); background: rgba(5, 8, 7, 0.55); backdrop-filter: blur(10px);
+      padding: 0.4rem 0.9rem; border-radius: 999px; transition: color 200ms ease, border-color 200ms ease;
+    }
+    .pill-link:hover { color: #fff; border-color: var(--accent); }
+    .lang {
+      display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px;
+      background: rgba(5, 8, 7, 0.55); backdrop-filter: blur(10px);
+    }
+    .lang button {
+      border: 0; background: transparent; color: var(--muted); border-radius: 999px;
+      padding: 0.28rem 0.62rem; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+    .lang button.is-active { background: var(--accent); color: #05200B; }
+
+    .hud {
+      position: fixed; inset: auto 0 0 0; z-index: 10;
+      padding: 1.5rem clamp(1.25rem, 4vw, 2.75rem) clamp(1.5rem, 4vh, 2.5rem);
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.15rem;
+      pointer-events: none;
+    }
+    .hud > * { pointer-events: auto; }
+    .copy { max-width: 680px; display: flex; flex-direction: column; align-items: center; gap: 0.45rem; }
+    .copy h1 {
+      font-size: clamp(1.55rem, 3.2vw, 2.4rem); font-weight: 700; letter-spacing: -0.025em; color: #fff;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.65);
+      transition: opacity 280ms ease;
+    }
+    .copy p { font-size: clamp(0.92rem, 1.3vw, 1.04rem); color: var(--muted); max-width: 54ch; }
+
+    .controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.75rem; }
+    .switcher {
+      display: inline-flex; gap: 4px; padding: 4px;
+      background: rgba(14, 21, 16, 0.76); border: 1px solid var(--line);
+      backdrop-filter: blur(14px); border-radius: 999px;
+    }
+    .switcher button {
+      border: 0; background: transparent; color: var(--muted);
+      font-weight: 700; font-size: 0.88rem; padding: 0.55rem 1.2rem; border-radius: 999px;
+      cursor: pointer; transition: background 240ms ease, color 240ms ease;
+    }
+    .switcher button.is-active { background: var(--accent); color: #06180B; }
+
+    .cta {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      text-decoration: none; font-weight: 700; font-size: 0.9rem;
+      color: #fff; border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px);
+      padding: 0.65rem 1.35rem; border-radius: 999px;
+      transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
+    }
+    .cta:hover { background: var(--accent); border-color: var(--accent); color: #051A0A; transform: translateY(-2px); }
+
+    .auto-btn {
+      border: 1px solid var(--line); background: rgba(14, 21, 16, 0.76); color: var(--muted);
+      padding: 0.62rem 1rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; backdrop-filter: blur(12px);
+    }
+    .auto-btn.is-on { color: var(--accent); border-color: var(--accent); }
+    .hint { font-size: 0.76rem; color: rgba(158, 176, 162, 0.65); }
+
+    @media (max-width: 640px) {
+      .switcher button { padding: 0.48rem 0.9rem; font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage" aria-label="Animación de partículas transformándose entre los logos de trebol-it, trebol-gt y trebol-ai"></canvas>
+
+  <header class="topbar">
+    <a href="../index.html" class="brand" aria-label="Somos Trebol">
+      <img src="../assets/img/logo-trebol.png" alt="Somos Trebol" width="130" height="37">
+    </a>
+    <div class="top-actions">
+      <a href="../index.html" class="pill-link">← Propuestas</a>
+      <div class="lang" role="group" aria-label="Idioma">
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+        <button type="button" class="is-active" data-lang="es" aria-pressed="true">ES</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="hud">
+    <div class="copy">
+      <h1 id="hero-title">Desarrollo de software a medida</h1>
+      <p id="hero-sub">Tenemos una alta gama de tecnologías a disposición para adaptarnos a los objetivos de tu negocio.</p>
+    </div>
+
+    <div class="controls">
+      <div class="switcher" role="tablist" aria-label="Cambiar logo de partículas">
+        <button type="button" class="is-active" role="tab" aria-selected="true" data-logo="0">trebol-it</button>
+        <button type="button" role="tab" aria-selected="false" data-logo="1">trebol-gt</button>
+        <button type="button" role="tab" aria-selected="false" data-logo="2">trebol-ai</button>
+      </div>
+      <a id="hero-cta" class="cta" href="https://trebol-it.com" target="_blank" rel="noopener noreferrer">Ir a trebol-it ↗</a>
+      <button type="button" id="auto-btn" class="auto-btn is-on" aria-pressed="true">Auto: ON</button>
+    </div>
+    <span class="hint">Mueve el cursor sobre las partículas o usa las flechas ← →</span>
+  </main>
+
+  <script src="../shared/trebol-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var UNITS = [
+        {
+          key: 'it',
+          src: '../assets/img/trebol-it.webp',
+          url: 'https://trebol-it.com',
+          accent: '#5FE06F',
+          palette: [[255, 255, 255], [95, 224, 111], [161, 201, 255]],
+          titleKey: 'hero_1_title', subKey: 'hero_1_subtitle', ctaKey: 'hero_1_cta'
+        },
+        {
+          key: 'gt',
+          src: '../assets/img/trebol-gt.webp',
+          url: 'https://trebol-gt.com',
+          accent: '#FFD27A',
+          palette: [[255, 255, 255], [255, 210, 122], [255, 123, 80]],
+          titleKey: 'hero_2_title', subKey: 'hero_2_subtitle', ctaKey: 'hero_2_cta'
+        },
+        {
+          key: 'ai',
+          src: '../assets/img/trebol-ai.webp',
+          url: 'https://trebol-ai.com',
+          accent: '#CFBDFF',
+          palette: [[255, 255, 255], [207, 189, 255], [139, 92, 246]],
+          titleKey: 'hero_3_title', subKey: 'hero_3_subtitle', ctaKey: 'hero_3_cta'
+        }
+      ];
+
+      var canvas = document.getElementById('stage');
+      var ctx = canvas.getContext('2d');
+      var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var PARTICLE_COUNT = 2200;
+      var particles = [];
+      var stars = [];
+      var targets = [[], [], []];
+      var images = [];
+      var currentIdx = 0;
+      var currentLang = 'es';
+      var autoplay = !reduced;
+      var autoTimer = null;
+      var pointer = { x: -9999, y: -9999, active: false };
+      var morphBoost = 0;
+
+      function resize() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Ambient star dust
+        stars = [];
+        for (var i = 0; i < 140; i++) {
+          stars.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: 0.6 + Math.random() * 1.4,
+            a: 0.15 + Math.random() * 0.55,
+            vy: 0.04 + Math.random() * 0.12
+          });
+        }
+
+        if (images.length === UNITS.length && images.every(Boolean)) {
+          sampleAllLogos();
+          assignTargets(currentIdx, true);
+        }
+      }
+
+      // Sample visible pixels from each real logo image WITHOUT clipping
+      function sampleLogo(img) {
+        var off = document.createElement('canvas');
+        var maxW = Math.min(W * 0.80, 960);
+        var maxH = Math.min(H * 0.34, 240);
+        var ratio = Math.min(maxW / img.width, maxH / img.height);
+        var dw = Math.max(120, Math.round(img.width * ratio));
+        var dh = Math.max(30, Math.round(img.height * ratio));
+
+        off.width = dw;
+        off.height = dh;
+        var octx = off.getContext('2d', { willReadFrequently: true });
+        octx.clearRect(0, 0, dw, dh);
+        octx.drawImage(img, 0, 0, dw, dh);
+
+        var data = octx.getImageData(0, 0, dw, dh).data;
+        var pts = [];
+        var step = dw > 700 ? 3 : 2;
+        var ox = (W - dw) / 2;
+        var oy = (H - dh) / 2 - H * 0.07;
+
+        for (var y = 0; y < dh; y += step) {
+          for (var x = 0; x < dw; x += step) {
+            var idx = (y * dw + x) * 4;
+            var a = data[idx + 3];
+            var r = data[idx], g = data[idx + 1], b = data[idx + 2];
+            var bright = r + g + b;
+            // Support both transparent PNG/WEBP and dark-on-light images
+            if (a > 90 && bright > 40) {
+              pts.push({ x: ox + x, y: oy + y });
+            } else if (a > 200 && bright < 650 && y > 0 && x > 0) {
+              pts.push({ x: ox + x, y: oy + y });
+            }
+          }
+        }
+
+        // Fallback in case image is inverted/opaque
+        if (pts.length < 150) {
+          for (var yy = 0; yy < dh; yy += step) {
+            for (var xx = 0; xx < dw; xx += step) {
+              var id = (yy * dw + xx) * 4;
+              if (data[id + 3] > 60) {
+                pts.push({ x: ox + xx, y: oy + yy });
+              }
+            }
+          }
+        }
+
+        // Shuffle for smooth organic morphing across the entire logo
+        for (var i = pts.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = pts[i]; pts[i] = pts[j]; pts[j] = tmp;
+        }
+        return pts;
+      }
+
+      function sampleAllLogos() {
+        for (var i = 0; i < UNITS.length; i++) {
+          targets[i] = sampleLogo(images[i]);
+        }
+      }
+
+      function initParticles() {
+        particles = [];
+        var pal = UNITS[0].palette;
+        for (var i = 0; i < PARTICLE_COUNT; i++) {
+          var c = pal[i % pal.length];
+          particles.push({
+            x: W * 0.5 + (Math.random() - 0.5) * W * 0.7,
+            y: H * 0.45 + (Math.random() - 0.5) * H * 0.5,
+            vx: 0, vy: 0,
+            tx: W * 0.5, ty: H * 0.45,
+            r: 1.15 + Math.random() * 1.45,
+            cr: c[0], cg: c[1], cb: c[2],
+            tr: c[0], tg: c[1], tb: c[2],
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function assignTargets(idx, instant) {
+        var pts = targets[idx];
+        var pal = UNITS[idx].palette;
+        if (!pts || !pts.length) return;
+        morphBoost = 1;
+
+        for (var i = 0; i < particles.length; i++) {
+          var p = particles[i];
+          var pt = pts[i % pts.length];
+          var c = pal[Math.floor(Math.random() * pal.length)];
+          p.tx = pt.x + (Math.random() - 0.5) * 1.6;
+          p.ty = pt.y + (Math.random() - 0.5) * 1.6;
+          p.tr = c[0]; p.tg = c[1]; p.tb = c[2];
+          if (instant) {
+            p.x = p.tx; p.y = p.ty;
+            p.cr = p.tr; p.cg = p.tg; p.cb = p.tb;
+          } else {
+            // Subtle swirl burst so the transformation feels alive
+            p.vx += (Math.random() - 0.5) * 3.8;
+            p.vy += (Math.random() - 0.5) * 3.8;
+          }
+        }
+      }
+
+      function updateHUD() {
+        var u = UNITS[currentIdx];
+        var dict = (window.TREBOL_DATA && window.TREBOL_DATA[currentLang]) || {};
+        document.documentElement.style.setProperty('--accent', u.accent);
+        document.getElementById('hero-title').textContent = dict[u.titleKey] || '';
+        document.getElementById('hero-sub').textContent = dict[u.subKey] || '';
+        var cta = document.getElementById('hero-cta');
+        cta.href = u.url;
+        cta.textContent = (dict[u.ctaKey] || ('Ir a trebol-' + u.key)) + ' ↗';
+
+        document.querySelectorAll('[data-logo]').forEach(function (b, i) {
+          var act = i === currentIdx;
+          b.classList.toggle('is-active', act);
+          b.setAttribute('aria-selected', String(act));
+        });
+      }
+
+      function setLogo(idx) {
+        currentIdx = (idx + UNITS.length) % UNITS.length;
+        assignTargets(currentIdx, reduced);
+        updateHUD();
+      }
+
+      function resetAuto() {
+        if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+        if (autoplay) {
+          autoTimer = setInterval(function () { setLogo(currentIdx + 1); }, 4200);
+        }
+      }
+
+      function tick(now) {
+        var t = now * 0.001;
+        ctx.clearRect(0, 0, W, H);
+
+        // Background star dust
+        for (var s = 0; s < stars.length; s++) {
+          var st = stars[s];
+          if (!reduced) {
+            st.y -= st.vy;
+            if (st.y < -4) { st.y = H + 4; st.x = Math.random() * W; }
+          }
+          ctx.fillStyle = 'rgba(255,255,255,' + (st.a * (0.75 + 0.25 * Math.sin(t * 2 + s))).toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Logo particles
+        var spring = reduced ? 1 : 0.085;
+        var damp = 0.78;
+        morphBoost *= 0.96;
+
+        for (var i = 0; i < particles.length; i++) {
+          var p = particles[i];
+
+          if (reduced) {
+            p.x = p.tx; p.y = p.ty;
+            p.cr = p.tr; p.cg = p.tg; p.cb = p.tb;
+          } else {
+            var driftX = Math.sin(t * 1.6 + p.phase) * (0.45 + morphBoost * 1.2);
+            var driftY = Math.cos(t * 1.4 + p.phase) * (0.45 + morphBoost * 1.2);
+
+            p.vx += ((p.tx + driftX) - p.x) * spring;
+            p.vy += ((p.ty + driftY) - p.y) * spring;
+
+            // Gentle pointer ripple
+            if (pointer.active) {
+              var dx = p.x - pointer.x;
+              var dy = p.y - pointer.y;
+              var dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 110 && dist > 0.1) {
+                var f = (1 - dist / 110) * 5.2;
+                p.vx += (dx / dist) * f;
+                p.vy += (dy / dist) * f;
+              }
+            }
+
+            p.vx *= damp;
+            p.vy *= damp;
+            p.x += p.vx;
+            p.y += p.vy;
+
+            p.cr += (p.tr - p.cr) * 0.08;
+            p.cg += (p.tg - p.cg) * 0.08;
+            p.cb += (p.tb - p.cb) * 0.08;
+          }
+
+          var rr = Math.round(p.cr), gg = Math.round(p.cg), bb = Math.round(p.cb);
+          ctx.fillStyle = 'rgba(' + rr + ',' + gg + ',' + bb + ',0.92)';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      // Events
+      document.querySelectorAll('[data-logo]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLogo(parseInt(btn.getAttribute('data-logo'), 10) || 0);
+          resetAuto();
+        });
+      });
+
+      var autoBtn = document.getElementById('auto-btn');
+      autoBtn.addEventListener('click', function () {
+        autoplay = !autoplay;
+        autoBtn.classList.toggle('is-on', autoplay);
+        autoBtn.setAttribute('aria-pressed', String(autoplay));
+        autoBtn.textContent = autoplay ? 'Auto: ON' : 'Auto: OFF';
+        resetAuto();
+      });
+
+      document.querySelectorAll('[data-lang]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentLang = btn.getAttribute('data-lang');
+          document.documentElement.lang = currentLang;
+          document.querySelectorAll('[data-lang]').forEach(function (b) {
+            var act = b.getAttribute('data-lang') === currentLang;
+            b.classList.toggle('is-active', act);
+            b.setAttribute('aria-pressed', String(act));
+          });
+          updateHUD();
+        });
+      });
+
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { setLogo(currentIdx + 1); resetAuto(); }
+        if (e.key === 'ArrowLeft') { setLogo(currentIdx - 1); resetAuto(); }
+      });
+
+      window.addEventListener('pointermove', function (e) {
+        pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
+      }, { passive: true });
+      window.addEventListener('pointerleave', function () { pointer.active = false; });
+      window.addEventListener('resize', resize, { passive: true });
+
+      // Load real logo images and start
+      resize();
+      initParticles();
+      var loaded = 0;
+      UNITS.forEach(function (u, i) {
+        var img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = function () {
+          images[i] = img;
+          loaded++;
+          if (loaded === UNITS.length) {
+            sampleAllLogos();
+            assignTargets(0, false);
+            updateHUD();
+            resetAuto();
+          }
+        };
+        img.src = u.src;
+      });
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
