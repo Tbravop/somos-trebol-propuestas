@@ -616,19 +616,19 @@
             vx = 0; vy = 0; vz = 0;
           }
 
-          // Smooth wide fluid dispersion without any spring rebound
+          // Organic dust dispersion (unique angle & distance per particle -> NO empty circle ring, NO bounce!)
           if (ptr.active && !reduced) {
             var dx = px - ptr.sx, dy = py - ptr.sy;
             var dSq = dx * dx + dy * dy;
-            if (dSq < radiusSq && dSq > 0.01) {
+            if (dSq < radiusSq) {
               var d = Math.sqrt(dSq);
               var falloff = 1 - d / radius;
-              var soft = Math.pow(falloff, 1.35);
-              var nx = dx / d, ny = dy / d;
-              var push = (ptr.down ? 58 : 34) * soft;
-              px += nx * push;
-              py += ny * push;
-              pz = Math.max(pz, soft * 0.65);
+              var soft = falloff * falloff;
+              var ang = phases[i] * 7.3 + Math.sin(t * 0.4 + phases[i]) * 0.5;
+              var scatter = (ptr.down ? 120 : 72) * (0.35 + (i % 17) / 17) * soft;
+              px += Math.cos(ang) * scatter;
+              py += Math.sin(ang) * scatter;
+              pz = Math.max(pz, soft * 0.55);
             }
           }
 
