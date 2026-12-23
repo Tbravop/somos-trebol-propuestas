@@ -200,7 +200,7 @@
       var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
       var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      var COUNT = 3200;
+      var COUNT = 4800;
       var particles = [];
       var embers = [];
       var targets = [[], [], []];
@@ -215,7 +215,7 @@
       var MORPH_DURATION = 1900; // silky slow transition
 
       function easeInOutCubic(t) {
-        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
       }
 
       function resize() {
@@ -263,7 +263,7 @@
         var pts = [];
         var ox = (W - dw) / 2;
         var oy = (H - dh) / 2 - H * 0.06;
-        var step = 2;
+        var step = 1;
 
         for (var y = 0; y < dh; y += step) {
           for (var x = 0; x < dw; x += step) {
@@ -299,7 +299,11 @@
           }
         }
 
-        pts.sort(function (p1, p2) { return (p1.x - p2.x) || (p1.y - p2.y); });
+        // Shuffle smoothly so there is never a harsh vertical cut during transition
+        for (var k = pts.length - 1; k > 0; k--) {
+          var j = Math.floor(Math.random() * (k + 1));
+          var tmp = pts[k]; pts[k] = pts[j]; pts[j] = tmp;
+        }
         return pts;
       }
 
@@ -320,8 +324,8 @@
             sr: 255, sg: 255, sb: 255,
             tr: 255, tg: 255, tb: 255,
             delay: (i / COUNT) * 0.28,
-            size: (i % 5 === 0) ? (4.4 + Math.random() * 2.2) : (2.4 + Math.random() * 1.8),
-            alpha: (i % 5 === 0) ? 0.96 : (0.76 + Math.random() * 0.22),
+            size: (i % 6 === 0) ? (3.6 + Math.random() * 1.8) : (2.1 + Math.random() * 1.4),
+            alpha: (i % 6 === 0) ? 0.96 : (0.78 + Math.random() * 0.2),
             phase: Math.random() * Math.PI * 2,
             isCore: Math.random() < 0.36
           });
@@ -342,7 +346,7 @@
           p.tx = pt.x; p.ty = pt.y;
           p.sr = p.r; p.sg = p.g; p.sb = p.b;
           p.tr = pt.r; p.tg = pt.g; p.tb = pt.b;
-          p.delay = pt.nx * 0.30;
+          p.delay = Math.random() * 0.22; // organic cinema dissolve, no harsh seam
           if (instant) {
             p.x = p.tx; p.y = p.ty;
             p.r = p.tr; p.g = p.tg; p.b = p.tb;
@@ -445,13 +449,13 @@
             }
           }
 
-          var twinkle = 0.88 + 0.12 * Math.sin(t * 2.4 + p.phase);
+          var twinkle = 0.92 + 0.08 * Math.sin(t * 2.0 + p.phase);
           var rr = Math.round(p.r), gg = Math.round(p.g), bb = Math.round(p.b);
-          ctx.shadowBlur = 7;
+          ctx.shadowBlur = 4;
           ctx.shadowColor = 'rgb(' + rr + ',' + gg + ',' + bb + ')';
           ctx.fillStyle = 'rgba(' + rr + ',' + gg + ',' + bb + ',' + (p.alpha * twinkle).toFixed(3) + ')';
           ctx.beginPath();
-          ctx.arc(px, py, p.size * 0.45, 0, Math.PI * 2);
+          ctx.arc(px, py, p.size * 0.48, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.shadowBlur = 0;
