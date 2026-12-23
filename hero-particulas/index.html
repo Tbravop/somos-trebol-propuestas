@@ -193,7 +193,7 @@
 
       var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
       var LOGO_COUNT = isMobile ? 5500 : 11500;
-      var STAR_COUNT = isMobile ? 280 : 560;
+      var STAR_COUNT = isMobile ? 420 : 850;
       var TOTAL = LOGO_COUNT + STAR_COUNT;
       var MORPH_MS = 1750;
       var HOLD_MS = 5200;
@@ -609,46 +609,30 @@
             bx = targetPos[i2] + (reduced ? 0 : Math.sin(t * 1.05 + ph) * 1.15);
             by = targetPos[i2 + 1] + (reduced ? 0 : Math.cos(t * 0.88 + ph) * 1.15);
 
-            // Soft velvet spring back to logo anchor
-            vx += (bx - px) * 0.038;
-            vy += (by - py) * 0.038;
-            vz += (0 - pz) * 0.058;
+            // Pure overdamped ease (ZERO bounce/overshoot): smooth return when mouse moves away
+            px += (bx - px) * 0.085;
+            py += (by - py) * 0.085;
+            pz += (0 - pz) * 0.095;
+            vx = 0; vy = 0; vz = 0;
           }
 
-          // Smooth wide fluid pointer field: gentle dispersion + silky wake + float lift
+          // Smooth wide fluid dispersion without any spring rebound
           if (ptr.active && !reduced) {
             var dx = px - ptr.sx, dy = py - ptr.sy;
             var dSq = dx * dx + dy * dy;
             if (dSq < radiusSq && dSq > 0.01) {
               var d = Math.sqrt(dSq);
               var falloff = 1 - d / radius;
-              var soft = Math.pow(falloff, 1.45);
+              var soft = Math.pow(falloff, 1.35);
               var nx = dx / d, ny = dy / d;
-              var repulse = (ptr.down ? 5.8 : 2.9) * soft;
-              var curl = 1.25 * soft * (0.35 + ptrSpeed * 0.05);
-              vx += nx * repulse - ny * curl + ptr.vx * soft * 0.28;
-              vy += ny * repulse + nx * curl + ptr.vy * soft * 0.28;
-              vz += soft * 0.18;
+              var push = (ptr.down ? 58 : 34) * soft;
+              px += nx * push;
+              py += ny * push;
+              pz = Math.max(pz, soft * 0.65);
             }
           }
 
-          // Click shockwave ripple
-          if (pulse.strength > 0.02 && !reduced) {
-            var pdx = px - pulse.x, pdy = py - pulse.y;
-            var pd = Math.sqrt(pdx * pdx + pdy * pdy) + 0.1;
-            var ring = Math.abs(pd - pulse.r);
-            if (ring < 48) {
-              var wf = (1 - ring / 48) * pulse.strength * 5.2;
-              vx += (pdx / pd) * wf;
-              vy += (pdy / pd) * wf;
-              vz += wf * 0.05;
-            }
-          }
-
-          if (!morphing && !reduced) {
-            vx *= 0.90; vy *= 0.90; vz *= 0.88;
-            px += vx; py += vy; pz = Math.max(0, Math.min(1.5, pz + vz));
-          } else if (reduced) {
+          if (reduced) {
             px = targetPos[i2]; py = targetPos[i2 + 1]; pz = 0;
           }
 
