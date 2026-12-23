@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Somos Trebol: 30 Propuestas Tecnológicas</title>
+  <meta name="description" content="Selector local con 30 propuestas de diseño web tecnológico para Somos Trebol con tipografías Quicksand y Roboto.">
+  <meta property="og:title" content="Somos Trebol: 30 Propuestas Tecnológicas">
+  <meta property="og:description" content="Compara 30 propuestas únicas con contenido real en ES, EN y PT.">
+  <meta property="og:image" content="assets/img/pilares.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon-trebol.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #080E09; --surface: #111A12; --ink: #E6EFE3; --muted: #A7B8A3; --line: rgba(230,239,227,.14); --green-bright: #5FE06F; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Roboto', system-ui, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; line-height: 1.5; padding: clamp(1.5rem, 4vw, 3.5rem); }
+    .wrap { max-width: 1340px; margin: 0 auto; }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); margin-bottom: 2.5rem; }
+    .brand img { height: 32px; width: auto; filter: brightness(0) invert(1); display: block; }
+    .badge { font-size: 0.78rem; font-weight: 700; color: var(--green-bright); border: 1px solid rgba(95,224,111,.35); background: rgba(26,168,63,.12); padding: 0.35rem 0.85rem; border-radius: 999px; }
+    h1 { font-family: 'Quicksand', system-ui, sans-serif; font-size: clamp(2.2rem, 5vw, 3.9rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; max-width: 20ch; margin-bottom: 1rem; color: #fff; }
+    .lead { color: var(--muted); max-width: 68ch; margin-bottom: 1.75rem; }
+    .section-label { font-family: 'Quicksand', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--green-bright); margin: 2.25rem 0 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 1.2rem; }
+    .card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; text-decoration: none; color: inherit; transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), border-color 240ms ease, box-shadow 240ms ease; }
+    .card:hover, .card:focus-visible { transform: translateY(-5px); border-color: var(--accent, var(--green-bright)); box-shadow: 0 22px 48px rgba(0,0,0,.48); outline: none; }
+    .swatch { height: 118px; padding: 1.15rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.25rem; }
+    .swatch--tag { justify-content: space-between; }
+    .pill { align-self: flex-start; font-size: 0.68rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(255,255,255,.22); color: #fff; }
+    .pill--dark { background: rgba(22,29,22,.1); color: #161D16; }
+    .swatch-title { font-family: 'Quicksand', sans-serif; font-size: 1.24rem; font-weight: 700; }
+    .body { padding: 1.2rem; display: flex; flex-direction: column; flex: 1; gap: 0.6rem; }
+    .card h2 { font-family: 'Quicksand', sans-serif; font-size: 1.12rem; color: #fff; }
+    .card p { color: var(--muted); font-size: 0.87rem; flex: 1; }
+    .cta { font-weight: 700; font-size: 0.84rem; color: var(--green-bright); }
+    .note { margin-top: 2.75rem; padding: 1.2rem 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; font-size: 0.88rem; color: var(--muted); }
+    .note strong { color: #fff; }
+    .sw-21 { background: radial-gradient(circle at 60% 35%, rgba(95,224,111,.42), transparent 55%), #07110C; }
+    .sw-22 { background: radial-gradient(circle at 70% 45%, rgba(26,168,63,.35), rgba(84,39,180,.25) 60%, #fff 82%); color: #161D16; }
+    .sw-23 { background: linear-gradient(145deg, #F6F9F5 0 42%, #1A5084 42% 68%, #5427B4 68% 100%); color: #161D16; }
+    .sw-24 { background: radial-gradient(circle at 20% 25%, #1AA83F, transparent 55%), radial-gradient(circle at 80% 30%, #96C4FF, transparent 55%), #fff; color: #161D16; }
+    .sw-25 { background: repeating-linear-gradient(90deg, #1A5084 0 20%, #0E345A 20% 40%); }
+    .sw-26 { background: radial-gradient(circle, rgba(95,224,111,.4) 0 18%, transparent 19% 34%, rgba(95,224,111,.24) 35% 42%, transparent 43%), #07130C; }
+    .sw-27 { background: linear-gradient(90deg, #1A5084 0 50%, #5427B4 50% 100%); }
+    .sw-28 { background: radial-gradient(circle at 70% 50%, #1AA83F, transparent 36%), #050B08; }
+    .sw-29 { background: linear-gradient(135deg, #EEF4F9 0 38%, #FFF4ED 38% 72%, #EFEDF8 72% 100%); color: #161D16; }
+    .sw-30 { background: radial-gradient(circle at 18% 25%, #1AA83F, transparent 52%), radial-gradient(circle at 82% 20%, #1A5084, transparent 52%), radial-gradient(circle at 75% 88%, #FF7B50, transparent 55%), #fff; color: #161D16; }
+    .sw-6 { background: radial-gradient(circle at 18% 25%, #1AA83F, transparent 52%), radial-gradient(circle at 82% 20%, #1A5084, transparent 52%), radial-gradient(circle at 75% 88%, #FF7B50, transparent 55%), radial-gradient(circle at 30% 85%, #5427B4, transparent 55%), #fff; color: #161D16; }
+    .sw-dark { background: #14241C; }
+    .sw-light { background: linear-gradient(125deg, #EEF4F9, #FFF4ED, #EFEDF8); color: #161D16; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand"><img src="assets/img/logo-trebol.png" alt="Somos Trebol" width="130" height="37"></div>
+      <span class="badge">Copia local · Quicksand + Roboto · 30 propuestas</span>
+    </header>
+    <main>
+      <h1>Treinta propuestas tecnológicas para Somos Trebol</h1>
+      <p class="lead">Todas usan <strong>Quicksand</strong> en títulos, <strong>Roboto</strong> en cuerpos, la paleta de <code>somos_trebol_design_system.md</code> y el contenido real en <strong>ES / EN / PT</strong> de <strong>somostrebol.com</strong>.</p>
+
+      <h2 class="section-label">10 nuevas propuestas originales</h2>
+      <div class="grid">
+        <a class="card" href="propuesta-30-sintesis/index.html" style="--accent:#5FE06F"><div class="swatch sw-30 swatch--tag"><span class="pill pill--dark">Insignia</span><span class="swatch-title">Síntesis Trebol</span></div><div class="body"><h2>Síntesis Trebol</h2><p>Malla fluida luminosa combinada con mazo interactivo de tarjetas 3D.</p><span class="cta">Abrir propuesta →</span></div></a>
+        <a class="card" href="propuesta-21-constelacion/index.html" style="--accent:#5FE06F"><div class="swatch sw-21 swatch--tag"><span class="pill">Nueva</span><span class="swatch-title">Constelación Viva</span></div><div class="body"><h2>Constelación Viva</h2><p>Canvas interactivo de constelaciones reactivo al cursor y cambio de color por división.</p><span class="cta">Abrir propuesta →</span></div></a>
+        <a class="card" href="propuesta-22-lupa/index.html" style="--accent:#1AA83F"><div class="swatch sw-22 swatch--tag"><span class="pill pill--dark">Nueva</span><span class="swatch-title">Lupa Cromática</span></div><div class="body"><h2>Lupa Cromática</h2><p>Hero blanco con lente de color que sigue el puntero en tiempo real.</p><span class="cta">Abrir propuesta →</span></div></a>
+        <a class="card" href="propuesta-23-escalera/index.html" style="--accent:#A1C9FF"><div class="swatch sw-23 swatch--tag"><span class="pill pill--dark">Nueva</span><span class="swatch-title">Escalera Isométrica</span></div><div class="body"><h2>Escalera Isométrica</h2><p>Tres placas glass apiladas en perspectiva isométrica 3D interactiva.</p><span class="cta">Abrir propuesta →</span></div></a>
+        <a class="card" href="propuesta-24-aurora-clara/index.html" style="--accent:#1AA83F"><div class="swatch sw-24 swatch--tag"><span class="pill pill--dark">Nueva</span><span class="swatch-title">Aurora Clara</span></div><div class="body"><h2>Aurora Clara</h2><p>Aurora pastel animada con tarjeta de división flotante que cambia suavemente.</p><span class="cta">Abrir propuesta →</span></div></a>
+        <a class="card" href="propuesta-25-persiana/index.html" style="--accent:#5FE06F"><div class="swatch sw-25 swatch--tag"><span class="pill">Nueva</span><span class="swatch-title">Persiana Cinética</span></div><div class="body"><h2>Persiana Cinética</h2><p>Transición escalonada de cinco franjas de color al cambiar de división.</p><span class="cta">Abrir propuesta →</span></div></a>
+        <a class="card" href="propuesta-26-radar/index.html" style="--accent:#5FE06F"><div class="swatch sw-26 swatch--tag"><span class="pill">Nueva</span><span class="swatch-title">Pulso Radial</span></div><div class="body"><h2>Pulso Radial</h2><p>Ondas de radar expansivas sobre lienzo oscuro esmeralda.</p><span class="cta">Abrir propuesta →</span></div></a>
+        <a class="card" href="propuesta-27-marea/index.html" style="--accent:#CFBDFF"><div class="swatch sw-27 swatch--tag"><span class="pill">Nueva</span><span class="swatch-title">Marea Dual</span></div><div class="body"><h2>Marea Dual</h2><p>Split interactivo expandible Software vs IA con Staffing TI en dock inferior.</p><span class="cta">Abrir propuesta →</span></div></a>
+        <a class="card" href="propuesta-28-orbita-oscura/index.html" style="--accent:#5FE06F"><div class="swatch sw-28 swatch--tag"><span class="pill">Nueva</span><span class="swatch-title">Órbita Nocturna</span></div><div class="body"><h2>Órbita Nocturna</h2><p>Sistema orbital oscuro con el emblema de Trebol en el centro.</p><span class="cta">Abrir propuesta →</span></div></a>
+        <a class="card" href="propuesta-29-papel-3d/index.html" style="--accent:#1AA83F"><div class="swatch sw-29 swatch--tag"><span class="pill pill--dark">Nueva</span><span class="swatch-title">Pliego Escultórico</span></div><div class="body"><h2>Pliego Escultórico</h2><p>Planos arquitectónicos luminosos tipo origami que se abren al pasar el cursor.</p><span class="cta">Abrir propuesta →</span></div></a>
+      </div>
+
+      <h2 class="section-label">Propuestas anteriores</h2>
+      <div class="grid">
+        <a class="card" href="propuesta-6-pulso/index.html" style="--accent:#CFBDFF"><div class="swatch sw-6 swatch--tag"><span class="pill pill--dark">Favorita</span><span class="swatch-title">Escenario Fluido</span></div><div class="body"><h2>Escenario Fluido</h2><p>Malla de color animada y mazo 3D interactivo.</p><span class="cta">Abrir →</span></div></a>
+        <a class="card" href="propuesta-16-espectro/index.html"><div class="swatch sw-dark"><span class="swatch-title">Espectro Vertical</span></div><div class="body"><h2>Espectro Vertical</h2><p>Riel vertical interactivo y strips de marcas.</p><span class="cta">Abrir →</span></div></a>
+        <a class="card" href="propuesta-17-collage/index.html"><div class="swatch sw-light"><span class="swatch-title">Collage Vivo</span></div><div class="body"><h2>Collage Vivo</h2><p>Fotografía y tarjetas flotantes superpuestas.</p><span class="cta">Abrir →</span></div></a>
+        <a class="card" href="propuesta-18-lumen/index.html"><div class="swatch sw-light"><span class="swatch-title">Panel Lumen</span></div><div class="body"><h2>Panel Lumen</h2><p>Minimalismo luminoso con control segmentado.</p><span class="cta">Abrir →</span></div></a>
+        <a class="card" href="propuesta-19-trama/index.html"><div class="swatch sw-dark"><span class="swatch-title">Trama Sonora</span></div><div class="body"><h2>Trama Sonora</h2><p>Tipografía cinética gigante detrás de un panel glass.</p><span class="cta">Abrir →</span></div></a>
+        <a class="card" href="propuesta-20-cumbre/index.html"><div class="swatch sw-dark"><span class="swatch-title">Cumbre Final</span></div><div class="body"><h2>Cumbre Final</h2><p>Tres paneles spotlight sobre fondo oscuro esmeralda.</p><span class="cta">Abrir →</span></div></a>
+        <a class="card" href="propuesta-10-bento-vivo/index.html"><div class="swatch sw-dark"><span class="swatch-title">Bento Vivo</span></div><div class="body"><h2>Bento Vivo</h2><p>Hero bento completo con divisiones y equipo.</p><span class="cta">Abrir →</span></div></a>
+        <a class="card" href="propuesta-11-cortina/index.html"><div class="swatch sw-dark"><span class="swatch-title">Cortina de Luz</span></div><div class="body"><h2>Cortina de Luz</h2><p>Bandas translúcidas animadas y spotlights.</p><span class="cta">Abrir →</span></div></a>
+        <a class="card" href="propuesta-12-carrusel-3d/index.html"><div class="swatch sw-light"><span class="swatch-title">Cilindro 3D</span></div><div class="body"><h2>Cilindro 3D</h2><p>Carrusel en perspectiva 3D sobre blanco.</p><span class="cta">Abrir →</span></div></a>
+        <a class="card" href="propuesta-13-ondas/index.html"><div class="swatch sw-light"><span class="swatch-title">Ondas Vivas</span></div><div class="body"><h2>Ondas Vivas</h2><p>Ondas SVG y línea de tiempo vertical.</p><span class="cta">Abrir →</span></div></a>
+        <a class="card" href="propuesta-14-mosaico/index.html"><div class="swatch sw-light"><span class="swatch-title">Galería Suiza</span></div><div class="body"><h2>Galería Suiza</h2><p>Retícula suiza y tarjetas 3D flip.</p><span class="cta">Abrir →</span></div></a>
+        <a class="card" href="propuesta-15-horizonte/index.html"><div class="swatch sw-light"><span class="swatch-title">Horizonte Cálido</span></div><div class="body"><h2>Horizonte Cálido</h2><p>Lienzo marfil cálido y dock flotante inferior.</p><span class="cta">Abrir →</span></div></a>
+        <a class="card" href="propuesta-7-prisma/index.html"><div class="swatch sw-light"><span class="swatch-title">Prisma Radial</span></div><div class="body"><h2>Prisma Radial</h2><p>Órbita interactiva y carrusel horizontal.</p><span class="cta">Abrir →</span></div></a>
+        <a class="card" href="propuesta-8-brillo/index.html"><div class="swatch sw-light"><span class="swatch-title">Estudio Diagonal</span></div><div class="body"><h2>Estudio Diagonal</h2><p>Hero diagonal y acordeón expandible.</p><span class="cta">Abrir →</span></div></a>
+        <a class="card" href="propuesta-9-vortex/index.html"><div class="swatch sw-dark"><span class="swatch-title">Capa Viva</span></div><div class="body"><h2>Capa Viva</h2><p>Tarjetas espaciales 3D flotantes.</p><span class="cta">Abrir →</span></div></a>
+        <a class="card" href="propuesta-4-aurora/index.html"><div class="swatch sw-dark"><span class="swatch-title">Lente Cinética</span></div><div class="body"><h2>Lente Cinética</h2><p>Aura volumétrica interactiva y tilt 3D.</p><span class="cta">Abrir →</span></div></a>
+        <a class="card" href="propuesta-5-manifiesto/index.html"><div class="swatch sw-light"><span class="swatch-title">Editorial Monumental</span></div><div class="body"><h2>Editorial Monumental</h2><p>Tipografía gigante y vista previa flotante.</p><span class="cta">Abrir →</span></div></a>
+        <a class="card" href="propuesta-1-precision/index.html"><div class="swatch sw-dark"><span class="swatch-title">Arquitectura de Señal</span></div><div class="body"><h2>Arquitectura de Señal</h2><p>Consola oscura con canvas de red.</p><span class="cta">Abrir →</span></div></a>
+        <a class="card" href="propuesta-2-ecosistema/index.html"><div class="swatch sw-light"><span class="swatch-title">Tríptico Editorial</span></div><div class="body"><h2>Tríptico Editorial</h2><p>Bandas pastel y hero tríptico expandible.</p><span class="cta">Abrir →</span></div></a>
+        <a class="card" href="propuesta-3-laboratorio/index.html"><div class="swatch sw-light"><span class="swatch-title">Capítulos Cromáticos</span></div><div class="body"><h2>Capítulos Cromáticos</h2><p>Bloques de color pleno y bento.</p><span class="cta">Abrir →</span></div></a>
+      </div>
+
+      <aside class="note"><strong>Temas WordPress sincronizados:</strong> Las <strong>30 propuestas</strong> están disponibles dentro de <code>wp-content/themes/</code> (<code>propuesta-1-precision</code> hasta <code>propuesta-30-sintesis</code>).</aside>
+    </main>
+  </div>
+</body>
+</html>
