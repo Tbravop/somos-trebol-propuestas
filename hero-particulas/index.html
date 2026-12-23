@@ -193,7 +193,7 @@
 
       var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
       var LOGO_COUNT = isMobile ? 5500 : 11500;
-      var STAR_COUNT = isMobile ? 420 : 850;
+      var STAR_COUNT = isMobile ? 800 : 1600;
       var TOTAL = LOGO_COUNT + STAR_COUNT;
       var MORPH_MS = 1750;
       var HOLD_MS = 5200;
@@ -402,8 +402,8 @@
             col[i * 3] = tinted ? 0.38 : 0.90;
             col[i * 3 + 1] = tinted ? 0.88 : 0.96;
             col[i * 3 + 2] = tinted ? 0.44 : 0.92;
-            sizes[i] = (i % 9 === 0) ? (3.8 + Math.random() * 2.2) : (1.7 + Math.random() * 2.2);
-            alphas[i] = 0.16 + Math.random() * 0.42;
+            sizes[i] = (i % 8 === 0) ? (4.4 + Math.random() * 2.4) : (2.0 + Math.random() * 2.3);
+            alphas[i] = 0.22 + Math.random() * 0.48;
           }
         }
       }
